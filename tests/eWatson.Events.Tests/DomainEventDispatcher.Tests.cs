@@ -30,8 +30,7 @@ public sealed class DomainEventDispatcherTests
 
         await dispatcher.DispatchAsync(new OrderCreatedEvent("ORD-1"));
 
-        RecordingOrderCreatedListener.Received.Should().ContainSingle()
-            .Which.OrderNumber.Should().Be("ORD-1");
+        RecordingOrderCreatedListener.Received.ShouldHaveSingleItem().OrderNumber.ShouldBe("ORD-1");
     }
 
     [Fact]
@@ -41,7 +40,7 @@ public sealed class DomainEventDispatcherTests
 
         await dispatcher.DispatchAsync(new OrderCreatedEvent("ORD-2"));
 
-        RecordingOrderCancelledListener.Received.Should().BeEmpty();
+        RecordingOrderCancelledListener.Received.ShouldBeEmpty();
     }
 
     // -----------------------------------------------------------------------
@@ -60,10 +59,8 @@ public sealed class DomainEventDispatcherTests
 
         await dispatcher.DispatchAsync(events);
 
-        RecordingOrderCreatedListener.Received.Should().ContainSingle()
-            .Which.OrderNumber.Should().Be("ORD-3");
-        RecordingOrderCancelledListener.Received.Should().ContainSingle()
-            .Which.OrderNumber.Should().Be("ORD-4");
+        RecordingOrderCreatedListener.Received.ShouldHaveSingleItem().OrderNumber.ShouldBe("ORD-3");
+        RecordingOrderCancelledListener.Received.ShouldHaveSingleItem().OrderNumber.ShouldBe("ORD-4");
     }
 
     // -----------------------------------------------------------------------
@@ -76,8 +73,8 @@ public sealed class DomainEventDispatcherTests
 
         await dispatcher.DispatchAsync(new OrderCreatedEvent("ORD-5"));
 
-        RecordingOrderCreatedListener.Received.Should().Contain(e => e.OrderNumber == "ORD-5");
-        SecondOrderCreatedListener.Received.Should().Contain(e => e.OrderNumber == "ORD-5");
+        RecordingOrderCreatedListener.Received.ShouldContain(e => e.OrderNumber == "ORD-5");
+        SecondOrderCreatedListener.Received.ShouldContain(e => e.OrderNumber == "ORD-5");
     }
 
     // -----------------------------------------------------------------------
@@ -95,7 +92,7 @@ public sealed class DomainEventDispatcherTests
 
         var act = async () => await dispatcher.DispatchAsync(new OrderCreatedEvent("ORD-6"));
 
-        await act.Should().NotThrowAsync();
+        await act.ShouldNotThrowAsync();
     }
 
     [Fact]
@@ -114,10 +111,9 @@ public sealed class DomainEventDispatcherTests
 
         var act = async () => await dispatcher.DispatchAsync(new FaultedOrderCreatedEvent("ORD-7"));
 
-        await act.Should().ThrowAsync<InvalidOperationException>()
-            .WithMessage("listener boom");
-        ThrowingFaultedOrderCreatedListener.Calls.Should().Be(1);
-        TrailingFaultedOrderCreatedListener.Calls.Should().Be(0);
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldBe("listener boom");
+        ThrowingFaultedOrderCreatedListener.Calls.ShouldBe(1);
+        TrailingFaultedOrderCreatedListener.Calls.ShouldBe(0);
     }
 
     [Fact]
@@ -135,7 +131,7 @@ public sealed class DomainEventDispatcherTests
 
         var act = async () => await dispatcher.DispatchAsync(new CancelableOrderCancelledEvent("ORD-8"), cts.Token);
 
-        await act.Should().ThrowAsync<OperationCanceledException>();
+        await act.ShouldThrowAsync<OperationCanceledException>();
     }
 
     // -----------------------------------------------------------------------
@@ -146,7 +142,7 @@ public sealed class DomainEventDispatcherTests
     {
         var dispatcher = BuildDispatcher();
         var act = async () => await dispatcher.DispatchAsync((IDomainEvent)null!);
-        await act.Should().ThrowAsync<ArgumentNullException>();
+        await act.ShouldThrowAsync<ArgumentNullException>();
     }
 
     [Fact]
@@ -154,7 +150,7 @@ public sealed class DomainEventDispatcherTests
     {
         var dispatcher = BuildDispatcher();
         var act = async () => await dispatcher.DispatchAsync((IEnumerable<IDomainEvent>)null!);
-        await act.Should().ThrowAsync<ArgumentNullException>();
+        await act.ShouldThrowAsync<ArgumentNullException>();
     }
 
     // -----------------------------------------------------------------------
@@ -170,8 +166,8 @@ public sealed class DomainEventDispatcherTests
         var descriptor = services.FirstOrDefault(
             d => d.ServiceType == typeof(IDomainEventDispatcher));
 
-        descriptor.Should().NotBeNull();
-        descriptor!.Lifetime.Should().Be(ServiceLifetime.Scoped);
+        descriptor.ShouldNotBeNull();
+        descriptor!.Lifetime.ShouldBe(ServiceLifetime.Scoped);
     }
 
     [Fact]
@@ -185,7 +181,7 @@ public sealed class DomainEventDispatcherTests
             d => d.ServiceType.IsGenericType
               && d.ServiceType.GetGenericTypeDefinition() == typeof(IDomainEventListener<>));
 
-        listeners.Should().NotBeEmpty();
+        listeners.ShouldNotBeEmpty();
     }
 
     // -----------------------------------------------------------------------

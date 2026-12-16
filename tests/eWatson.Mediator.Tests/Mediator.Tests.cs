@@ -33,7 +33,7 @@ public sealed class MediatorTests
     {
         var mediator = BuildMediator();
         var result = await mediator.SendAsync(new FakeCommand("hello"));
-        result.IsSuccess.Should().BeTrue();
+        result.IsSuccess.ShouldBeTrue();
     }
     [Fact]
     public async Task SendAsync_VoidCommand_Invokes_Handler()
@@ -51,7 +51,7 @@ public sealed class MediatorTests
 
         await mediator.SendAsync(new FakeCommand("hello"));
 
-        handler.WasCalled.Should().BeTrue();
+        handler.WasCalled.ShouldBeTrue();
     }
     // -----------------------------------------------------------------------
     // Send — ICommand<TValue> (Result<T>)
@@ -61,8 +61,8 @@ public sealed class MediatorTests
     {
         var mediator = BuildMediator();
         var result = await mediator.SendAsync(new FakeValueCommand(21));
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be(42);
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe(42);
     }
     // -----------------------------------------------------------------------
     // Send — IQuery<TResponse>
@@ -72,8 +72,8 @@ public sealed class MediatorTests
     {
         var mediator = BuildMediator();
         var result = await mediator.SendAsync(new FakeQuery("test"));
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("result:test");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("result:test");
     }
     // -----------------------------------------------------------------------
     // Send — no handler registered
@@ -92,8 +92,7 @@ public sealed class MediatorTests
 
         var act = async () => await mediator.SendAsync(new FakeCommand("x"));
 
-        await act.Should().ThrowAsync<InvalidOperationException>()
-            .WithMessage("*FakeCommand*");
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldContain("FakeCommand", Case.Sensitive);
     }
     // -----------------------------------------------------------------------
     // Publish — sequential (default)
@@ -113,8 +112,8 @@ public sealed class MediatorTests
 
         await mediator.PublishAsync(new FakeNotification("ping"));
 
-        handlerA.Received.Should().ContainSingle("ping_A");
-        handlerB.Received.Should().ContainSingle("ping_B");
+        handlerA.Received.ShouldHaveSingleItem().ShouldBe("ping_A");
+        handlerB.Received.ShouldHaveSingleItem().ShouldBe("ping_B");
     }
     // -----------------------------------------------------------------------
     // Publish — parallel
@@ -137,8 +136,8 @@ public sealed class MediatorTests
 
         await mediator.PublishAsync(new FakeNotification("ping"));
 
-        handlerA.Received.Should().ContainSingle("ping_A");
-        handlerB.Received.Should().ContainSingle("ping_B");
+        handlerA.Received.ShouldHaveSingleItem().ShouldBe("ping_A");
+        handlerB.Received.ShouldHaveSingleItem().ShouldBe("ping_B");
     }
     // -----------------------------------------------------------------------
     // Publish — ContinueOnException collects all exceptions
@@ -160,8 +159,8 @@ public sealed class MediatorTests
 
         var act = async () => await mediator.PublishAsync(new FakeNotification("x"));
 
-        var ex = (await act.Should().ThrowAsync<AggregateException>()).Which;
-        ex.InnerExceptions.Should().HaveCount(2);
+        var ex = await act.ShouldThrowAsync<AggregateException>();
+        ex.InnerExceptions.Count.ShouldBe(2);
     }
     // -----------------------------------------------------------------------
     // Null guard
@@ -171,7 +170,7 @@ public sealed class MediatorTests
     {
         var mediator = BuildMediator();
         var act = async () => await mediator.SendAsync<Result>(null!);
-        await act.Should().ThrowAsync<ArgumentNullException>();
+        await act.ShouldThrowAsync<ArgumentNullException>();
     }
 }
 // ---------------------------------------------------------------------------

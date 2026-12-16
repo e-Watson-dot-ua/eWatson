@@ -30,9 +30,9 @@ public sealed class MediatorPipelineIntegrationTests
 
         var result = await mediator.SendAsync(new PipelineValueCommand(string.Empty));
 
-        result.IsFailure.Should().BeTrue();
-        result.Errors.Should().HaveCount(2);
-        result.Errors.Select(e => e.Code).Should().Contain(["Validation.Error", "Conflict.Error"]);
+        result.IsFailure.ShouldBeTrue();
+        result.Errors.Count.ShouldBe(2);
+        result.Errors.Select(e => e.Code).ShouldBe(["Validation.Error", "Conflict.Error"], ignoreOrder: true);
         await unitOfWork.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
     }
 
@@ -57,8 +57,8 @@ public sealed class MediatorPipelineIntegrationTests
 
         var result = await mediator.SendAsync(new PipelineValueCommand("alpha"));
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be(5);
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe(5);
         await unitOfWork.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
         await unitOfWork.Received(1).CommitTransactionAsync(Arg.Any<CancellationToken>());
@@ -85,9 +85,9 @@ public sealed class MediatorPipelineIntegrationTests
 
         var result = await mediator.SendAsync(new ThrowingPipelineCommand("boom"));
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorDetails.Should().NotBeNull();
-        result.ErrorDetails!.Code.Should().Be("Internal.Error");
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorDetails.ShouldNotBeNull();
+        result.ErrorDetails!.Code.ShouldBe("Internal.Error");
         await unitOfWork.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
         await unitOfWork.DidNotReceive().CommitTransactionAsync(Arg.Any<CancellationToken>());

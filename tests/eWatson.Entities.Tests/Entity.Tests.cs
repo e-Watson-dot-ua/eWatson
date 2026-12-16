@@ -1,6 +1,6 @@
 using eWatson.Abstractions.Events;
 using eWatson.Entities;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Entities.Tests;
 
@@ -23,8 +23,8 @@ public sealed class EntityTests
         var a = new TestEntity(1);
         var b = new TestEntity(1);
 
-        a.Equals(b).Should().BeTrue();
-        (a == b).Should().BeTrue();
+        a.Equals(b).ShouldBeTrue();
+        (a == b).ShouldBeTrue();
     }
 
     [Fact]
@@ -33,8 +33,8 @@ public sealed class EntityTests
         var a = new TestEntity(1);
         var b = new TestEntity(2);
 
-        a.Equals(b).Should().BeFalse();
-        (a != b).Should().BeTrue();
+        a.Equals(b).ShouldBeFalse();
+        (a != b).ShouldBeTrue();
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public sealed class EntityTests
         var a = new TestEntity(1);
         var b = new OtherEntity(1);
 
-        a.Equals(b).Should().BeFalse();
+        a.Equals(b).ShouldBeFalse();
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public sealed class EntityTests
         var a = new TestEntity();
         var b = new TestEntity();
 
-        a.Equals(b).Should().BeFalse();
+        a.Equals(b).ShouldBeFalse();
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public sealed class EntityTests
     {
         var a = new TestEntity(1);
 
-        a.Equals(a).Should().BeTrue();
+        a.Equals(a).ShouldBeTrue();
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class EntityTests
     {
         var a = new TestEntity(1);
 
-        a.Equals(null).Should().BeFalse();
+        a.Equals(null).ShouldBeFalse();
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public sealed class EntityTests
         TestEntity? a = null;
         TestEntity? b = null;
 
-        (a == b).Should().BeTrue();
+        (a == b).ShouldBeTrue();
     }
 
     [Fact]
@@ -86,8 +86,8 @@ public sealed class EntityTests
         var a = new TestEntity(1);
         TestEntity? b = null;
 
-        (a == b).Should().BeFalse();
-        (b == a).Should().BeFalse();
+        (a == b).ShouldBeFalse();
+        (b == a).ShouldBeFalse();
     }
 
     [Fact]
@@ -96,7 +96,7 @@ public sealed class EntityTests
         var a = new TestEntity(5);
         var b = new TestEntity(5);
 
-        a.GetHashCode().Should().Be(b.GetHashCode());
+        a.GetHashCode().ShouldBe(b.GetHashCode());
     }
 
     [Fact]
@@ -107,7 +107,7 @@ public sealed class EntityTests
 
         // Transient entities should have different hash codes (from object ref)
         // This is probabilistic but practically always true
-        a.GetHashCode().Should().NotBe(b.GetHashCode());
+        a.GetHashCode().ShouldNotBe(b.GetHashCode());
     }
 }
 
@@ -136,7 +136,7 @@ public sealed class AggregateRootTests
 
         agg.DoSomething("test");
 
-        agg.DomainEvents.Should().HaveCount(1);
+        agg.DomainEvents.Count.ShouldBe(1);
     }
 
     [Fact]
@@ -148,7 +148,7 @@ public sealed class AggregateRootTests
 
         agg.ClearDomainEvents();
 
-        agg.DomainEvents.Should().BeEmpty();
+        agg.DomainEvents.ShouldBeEmpty();
     }
 
     [Fact]
@@ -161,6 +161,6 @@ public sealed class AggregateRootTests
 
         agg.RemoveDomainEvent(evt);
 
-        agg.DomainEvents.Should().HaveCount(1);
+        agg.DomainEvents.Count.ShouldBe(1);
     }
 }

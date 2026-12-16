@@ -1,6 +1,6 @@
 using eWatson.Abstractions.Specifications.Pagination;
 using eWatson.Primitives.Results;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Primitives.Tests;
 
@@ -14,11 +14,11 @@ public sealed class PagedResultTests
 
         var result = PagedResult<string>.Create(items, paging, 10);
 
-        result.Items.Should().HaveCount(3);
-        result.PageInfo.TotalItems.Should().Be(10);
-        result.PageInfo.TotalPages.Should().Be(4);
-        result.PageInfo.HasNext.Should().BeTrue();
-        result.PageInfo.HasPrevious.Should().BeFalse();
+        result.Items.Count.ShouldBe(3);
+        result.PageInfo.TotalItems.ShouldBe(10);
+        result.PageInfo.TotalPages.ShouldBe(4);
+        result.PageInfo.HasNext.ShouldBeTrue();
+        result.PageInfo.HasPrevious.ShouldBeFalse();
     }
 
     [Fact]
@@ -28,8 +28,8 @@ public sealed class PagedResultTests
 
         var result = PagedResult<string>.Empty(paging);
 
-        result.Items.Should().BeEmpty();
-        result.PageInfo.TotalItems.Should().Be(0);
+        result.Items.ShouldBeEmpty();
+        result.PageInfo.TotalItems.ShouldBe(0);
     }
 
     [Fact]
@@ -41,8 +41,8 @@ public sealed class PagedResultTests
 
         var mapped = result.Map(i => i.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.Items.Should().BeEquivalentTo(["1", "2", "3"]);
-        mapped.PageInfo.Should().Be(result.PageInfo);
+        mapped.Items.ShouldBe(["1", "2", "3"]);
+        mapped.PageInfo.ShouldBe(result.PageInfo);
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public sealed class PagedResultTests
     {
         var act = () => new Paging(0, 10);
 
-        act.Should().Throw<ArgumentOutOfRangeException>();
+        act.ShouldThrow<ArgumentOutOfRangeException>();
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class PagedResultTests
     {
         var act = () => new Paging(1, 0);
 
-        act.Should().Throw<ArgumentOutOfRangeException>();
+        act.ShouldThrow<ArgumentOutOfRangeException>();
     }
 
     [Fact]
@@ -66,6 +66,6 @@ public sealed class PagedResultTests
     {
         var paging = new Paging(3, 10);
 
-        paging.Skip.Should().Be(20);
+        paging.Skip.ShouldBe(20);
     }
 }

@@ -1,5 +1,5 @@
 using eWatson.Primitives.Results;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Primitives.Tests;
 
@@ -10,9 +10,9 @@ public sealed class ResultTests
     {
         var result = Result.Success();
 
-        result.IsSuccess.Should().BeTrue();
-        result.IsFailure.Should().BeFalse();
-        result.ErrorMessage.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.IsFailure.ShouldBeFalse();
+        result.ErrorMessage.ShouldBeNull();
     }
 
     [Fact]
@@ -20,9 +20,9 @@ public sealed class ResultTests
     {
         var result = Result.Failure("something failed");
 
-        result.IsFailure.Should().BeTrue();
-        result.IsSuccess.Should().BeFalse();
-        result.ErrorMessage.Should().Be("something failed");
+        result.IsFailure.ShouldBeTrue();
+        result.IsSuccess.ShouldBeFalse();
+        result.ErrorMessage.ShouldBe("something failed");
     }
 
     [Fact]
@@ -31,10 +31,10 @@ public sealed class ResultTests
         var error = ResultError.Validation("bad input", "Name");
         var result = Result.Failure(error);
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorDetails.Should().NotBeNull();
-        result.ErrorDetails!.Code.Should().Be("Validation.Error");
-        result.Errors.Should().HaveCount(1);
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorDetails.ShouldNotBeNull();
+        result.ErrorDetails!.Code.ShouldBe("Validation.Error");
+        result.Errors.Count.ShouldBe(1);
     }
 
     [Fact]
@@ -48,9 +48,9 @@ public sealed class ResultTests
 
         var result = Result.Failure(errors);
 
-        result.ErrorMessage.Should().Contain("error 1");
-        result.ErrorMessage.Should().Contain("error 2");
-        result.Errors.Should().HaveCount(2);
+        result.ErrorMessage.ShouldNotBeNull().ShouldContain("error 1", Case.Sensitive);
+        result.ErrorMessage.ShouldNotBeNull().ShouldContain("error 2", Case.Sensitive);
+        result.Errors.Count.ShouldBe(2);
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class ResultTests
     {
         var act = () => Result.Success<string>(null!);
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+        act.ShouldThrow<ArgumentNullException>().ParamName.ShouldBe("value");
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public sealed class ResultTests
     {
         var act = () => Result.Success<int?>(null);
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+        act.ShouldThrow<ArgumentNullException>().ParamName.ShouldBe("value");
     }
 
     [Fact]
@@ -80,13 +80,13 @@ public sealed class ResultTests
             return result;
         };
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+        act.ShouldThrow<ArgumentNullException>().ParamName.ShouldBe("value");
     }
 
     [Fact]
     public void Success_DefaultOfStruct_IsValue()
     {
-        Result.Success(0).Value.Should().Be(0);
+        Result.Success(0).Value.ShouldBe(0);
     }
 
     [Fact]
@@ -94,8 +94,8 @@ public sealed class ResultTests
     {
         var result = Result.Success(42);
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be(42);
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe(42);
     }
 
     [Fact]
@@ -103,9 +103,9 @@ public sealed class ResultTests
     {
         var result = Result.Failure<int>("fail");
 
-        var act = () => result.Value;
+        Action act = () => _ = result.Value;
 
-        act.Should().Throw<InvalidOperationException>();
+        act.ShouldThrow<InvalidOperationException>();
     }
 
     [Fact]
@@ -113,8 +113,8 @@ public sealed class ResultTests
     {
         Result<string> result = "hello";
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("hello");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -123,8 +123,8 @@ public sealed class ResultTests
         var error = ResultError.General("oops");
         Result<string> result = error;
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorDetails.Should().NotBeNull();
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorDetails.ShouldNotBeNull();
     }
 
     [Fact]
@@ -132,8 +132,8 @@ public sealed class ResultTests
     {
         var result = Result.Success();
 
-        result.ErrorDetails.Should().BeNull();
-        result.Errors.Should().BeEmpty();
+        result.ErrorDetails.ShouldBeNull();
+        result.Errors.ShouldBeEmpty();
     }
 
     [Fact]
@@ -141,7 +141,7 @@ public sealed class ResultTests
     {
         var act = () => Result.Failure((IReadOnlyList<ResultError>)null!);
 
-        act.Should().Throw<ArgumentNullException>();
+        act.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
@@ -149,7 +149,7 @@ public sealed class ResultTests
     {
         var act = () => Result.Failure([]);
 
-        act.Should().Throw<ArgumentException>();
+        act.ShouldThrow<ArgumentException>();
     }
 
     [Fact]
@@ -157,7 +157,7 @@ public sealed class ResultTests
     {
         var act = () => Result.Failure<int>((IReadOnlyList<ResultError>)null!);
 
-        act.Should().Throw<ArgumentNullException>();
+        act.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
@@ -165,6 +165,6 @@ public sealed class ResultTests
     {
         var act = () => Result.Failure<int>([]);
 
-        act.Should().Throw<ArgumentException>();
+        act.ShouldThrow<ArgumentException>();
     }
 }

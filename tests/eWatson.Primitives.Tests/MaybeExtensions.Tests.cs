@@ -1,6 +1,6 @@
 using eWatson.Primitives.Maybes;
 using eWatson.Primitives.Results;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Primitives.Tests;
 
@@ -13,7 +13,7 @@ public sealed class MaybeExtensionsTests
 
         var result = maybe.Match(v => v * 2, () => -1);
 
-        result.Should().Be(10);
+        result.ShouldBe(10);
     }
 
     [Fact]
@@ -23,7 +23,7 @@ public sealed class MaybeExtensionsTests
 
         var result = maybe.Match(v => v * 2, () => -1);
 
-        result.Should().Be(-1);
+        result.ShouldBe(-1);
     }
 
     [Fact]
@@ -33,8 +33,8 @@ public sealed class MaybeExtensionsTests
 
         var mapped = maybe.Map(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.HasValue.Should().BeTrue();
-        mapped.Value.Should().Be("3");
+        mapped.HasValue.ShouldBeTrue();
+        mapped.Value.ShouldBe("3");
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class MaybeExtensionsTests
 
         var mapped = maybe.Map(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.HasNoValue.Should().BeTrue();
+        mapped.HasNoValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -54,8 +54,8 @@ public sealed class MaybeExtensionsTests
 
         var bound = maybe.Bind(v => v > 3 ? Maybe.Some("big") : Maybe.None<string>());
 
-        bound.HasValue.Should().BeTrue();
-        bound.Value.Should().Be("big");
+        bound.HasValue.ShouldBeTrue();
+        bound.Value.ShouldBe("big");
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public sealed class MaybeExtensionsTests
 
         var bound = maybe.Bind(v => Maybe.Some("x"));
 
-        bound.HasNoValue.Should().BeTrue();
+        bound.HasNoValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public sealed class MaybeExtensionsTests
     {
         var maybe = Maybe.Some(42);
 
-        maybe.OrElse(0).Should().Be(42);
+        maybe.OrElse(0).ShouldBe(42);
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public sealed class MaybeExtensionsTests
     {
         var maybe = Maybe.None<int>();
 
-        maybe.OrElse(99).Should().Be(99);
+        maybe.OrElse(99).ShouldBe(99);
     }
 
     [Fact]
@@ -89,7 +89,7 @@ public sealed class MaybeExtensionsTests
     {
         var maybe = Maybe.None<int>();
 
-        maybe.OrElse(() => 99).Should().Be(99);
+        maybe.OrElse(() => 99).ShouldBe(99);
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public sealed class MaybeExtensionsTests
     {
         var maybe = Maybe.Some(7);
 
-        maybe.OrDefault().Should().Be(7);
+        maybe.OrDefault().ShouldBe(7);
     }
 
     [Fact]
@@ -105,7 +105,7 @@ public sealed class MaybeExtensionsTests
     {
         var maybe = Maybe.None<int>();
 
-        maybe.OrDefault().Should().Be(0);
+        maybe.OrDefault().ShouldBe(0);
     }
 
     [Fact]
@@ -115,7 +115,7 @@ public sealed class MaybeExtensionsTests
 
         var filtered = maybe.Where(v => v > 5);
 
-        filtered.HasValue.Should().BeTrue();
+        filtered.HasValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public sealed class MaybeExtensionsTests
 
         var filtered = maybe.Where(v => v > 5);
 
-        filtered.HasNoValue.Should().BeTrue();
+        filtered.HasNoValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -135,8 +135,8 @@ public sealed class MaybeExtensionsTests
 
         var result = maybe.ToResult("not found");
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("hello");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -146,8 +146,8 @@ public sealed class MaybeExtensionsTests
 
         var result = maybe.ToResult("not found");
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorMessage.Should().Be("not found");
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorMessage.ShouldBe("not found");
     }
 
     [Fact]
@@ -158,8 +158,8 @@ public sealed class MaybeExtensionsTests
 
         var returned = maybe.Tap(_ => tapped = true);
 
-        tapped.Should().BeTrue();
-        returned.Should().Be(maybe);
+        tapped.ShouldBeTrue();
+        returned.ShouldBe(maybe);
     }
 
     [Fact]
@@ -170,7 +170,7 @@ public sealed class MaybeExtensionsTests
 
         maybe.Tap(_ => tapped = true);
 
-        tapped.Should().BeFalse();
+        tapped.ShouldBeFalse();
     }
 
     [Fact]
@@ -180,8 +180,8 @@ public sealed class MaybeExtensionsTests
 
         var maybe = value.ToMaybe();
 
-        maybe.HasValue.Should().BeTrue();
-        maybe.Value.Should().Be("hello");
+        maybe.HasValue.ShouldBeTrue();
+        maybe.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -191,7 +191,7 @@ public sealed class MaybeExtensionsTests
 
         var maybe = value.ToMaybe();
 
-        maybe.HasNoValue.Should().BeTrue();
+        maybe.HasNoValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -201,8 +201,8 @@ public sealed class MaybeExtensionsTests
 
         var maybe = value.ToMaybe();
 
-        maybe.HasValue.Should().BeTrue();
-        maybe.Value.Should().Be(42);
+        maybe.HasValue.ShouldBeTrue();
+        maybe.Value.ShouldBe(42);
     }
 
     [Fact]
@@ -212,6 +212,6 @@ public sealed class MaybeExtensionsTests
 
         var maybe = value.ToMaybe();
 
-        maybe.HasNoValue.Should().BeTrue();
+        maybe.HasNoValue.ShouldBeTrue();
     }
 }

@@ -75,4 +75,4 @@ ExceptionHandling → Logging → Validation → UnitOfWork → Handler
 
 ## Testing
 
-Tests use **xUnit**, **FluentAssertions**, and **NSubstitute** (mocking). Each library project has a corresponding `tests/eWatson.<Name>.Tests` project. Test class naming mirrors the subject: `GuardAgainstNullTests`, `MediatorTests`, `PipelineBehaviorTests`, etc.
+Tests use **xUnit**, **Shouldly**, and **NSubstitute** (mocking). Each library project has a corresponding `tests/eWatson.<Name>.Tests` project. Test class naming mirrors the subject: `GuardAgainstNullTests`, `MediatorTests`, `PipelineBehaviorTests`, etc.

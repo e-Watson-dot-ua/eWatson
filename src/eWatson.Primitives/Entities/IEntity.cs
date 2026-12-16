@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Marker interface for all entities in the domain.

@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Marker interface for aggregate roots in the domain.

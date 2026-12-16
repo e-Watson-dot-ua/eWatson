@@ -1,4 +1,4 @@
-using eWatson.Abstractions.Pagination;
+using eWatson.Primitives.Pagination;
 using eWatson.Primitives.Results;
 using Shouldly;
 

@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Results;
+namespace eWatson.Primitives.Results;
 
 /// <summary>
 /// Represents the outcome of an operation with a return value.

@@ -1,4 +1,4 @@
-using eWatson.Abstractions.Events;
+using eWatson.Primitives.Events;
 using eWatson.Entities;
 using Shouldly;
 

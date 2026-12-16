@@ -1,5 +1,5 @@
-using eWatson.Abstractions.Entities;
-using eWatson.Abstractions.Events;
+using eWatson.Primitives.Entities;
+using eWatson.Primitives.Events;
 
 namespace eWatson.Entities;
 

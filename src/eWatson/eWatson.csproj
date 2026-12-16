@@ -15,7 +15,6 @@
 
   <ItemGroup>
     <!-- Include all project assemblies in the single package -->
-    <ProjectReference Include="..\eWatson.Abstractions\eWatson.Abstractions.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\eWatson.Persistence.Abstractions\eWatson.Persistence.Abstractions.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\eWatson.Primitives\eWatson.Primitives.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\eWatson.Entities\eWatson.Entities.csproj" PrivateAssets="All" />

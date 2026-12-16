@@ -30,9 +30,8 @@ dotnet test --filter "FullyQualifiedName~GuardAgainstNullTests"
 The solution is split into thin, focused library projects that depend on each other in one direction:
 
 ```
-eWatson.Abstractions          ← core DDD interfaces (entities, events, results, pagination)
 eWatson.Persistence.Abstractions  ← IUnitOfWork
-eWatson.Primitives            ← Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
+eWatson.Primitives            ← core interfaces (entities, events, results), pagination, Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
 eWatson.Entities              ← Entity<TId>, AggregateRoot<TId>, DomainEvent base types
 eWatson.ValueObjects          ← ValueObject base + primitives: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
 eWatson.Mediator.Abstractions ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior

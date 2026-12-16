@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Generic aggregate root with strongly-typed identifier.

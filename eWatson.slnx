@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/eWatson.Abstractions/eWatson.Abstractions.csproj" />
     <Project Path="src/eWatson.Persistence.Abstractions/eWatson.Persistence.Abstractions.csproj" />
     <Project Path="src/eWatson.Primitives/eWatson.Primitives.csproj" />
     <Project Path="src/eWatson.Entities/eWatson.Entities.csproj" />

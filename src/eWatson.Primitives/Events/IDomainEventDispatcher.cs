@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Events;
+namespace eWatson.Primitives.Events;
 
 /// <summary>
 /// Dispatches domain events to their respective handlers.

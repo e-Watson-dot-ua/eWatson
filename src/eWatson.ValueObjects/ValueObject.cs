@@ -1,4 +1,4 @@
-using eWatson.Abstractions.ValueObjects;
+using eWatson.Primitives.ValueObjects;
 
 namespace eWatson.ValueObjects;
 

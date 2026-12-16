@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Events;
+namespace eWatson.Primitives.Events;
 
 /// <summary>
 /// Handles a specific type of domain event.

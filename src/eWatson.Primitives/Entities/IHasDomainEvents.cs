@@ -1,6 +1,6 @@
-using eWatson.Abstractions.Events;
+using eWatson.Primitives.Events;
 
-namespace eWatson.Abstractions.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Indicates that an entity has domain events.

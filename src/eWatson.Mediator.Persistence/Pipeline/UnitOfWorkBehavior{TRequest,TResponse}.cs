@@ -1,7 +1,6 @@
-﻿using eWatson.Abstractions.Results;
+﻿using eWatson.Primitives.Results;
 using eWatson.Mediator.Abstractions;
 using eWatson.Persistence.Abstractions.UnitOfWork;
-using eWatson.Primitives.Results;
 
 namespace eWatson.Mediator.Persistence.Pipeline;
 

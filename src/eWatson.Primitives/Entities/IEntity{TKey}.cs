@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Represents an entity with a strongly-typed unique identifier.

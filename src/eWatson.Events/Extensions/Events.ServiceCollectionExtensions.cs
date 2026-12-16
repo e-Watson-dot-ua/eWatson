@@ -1,5 +1,5 @@
 using System.Reflection;
-using eWatson.Abstractions.Events;
+using eWatson.Primitives.Events;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace eWatson.Events.Extensions;

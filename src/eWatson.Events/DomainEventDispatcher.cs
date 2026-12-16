@@ -1,4 +1,4 @@
-using eWatson.Abstractions.Events;
+using eWatson.Primitives.Events;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;

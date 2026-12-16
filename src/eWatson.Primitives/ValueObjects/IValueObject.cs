@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.ValueObjects;
+namespace eWatson.Primitives.ValueObjects;
 
 /// <summary>
 /// Marker interface for value objects in the domain.

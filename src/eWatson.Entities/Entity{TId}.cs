@@ -1,4 +1,4 @@
-using eWatson.Abstractions.Entities;
+using eWatson.Primitives.Entities;
 
 namespace eWatson.Entities;
 

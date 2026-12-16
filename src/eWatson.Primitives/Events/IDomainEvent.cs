@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Events;
+namespace eWatson.Primitives.Events;
 
 /// <summary>
 /// Represents a domain event, capturing information about an occurrence

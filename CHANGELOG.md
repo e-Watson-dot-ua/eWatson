@@ -2,7 +2,7 @@
 
 All packages share one version. Versions before 2.0 are not described here; see the git history.
 
-## 2.0.0 (in preview, not released yet)
+## 2.0.0 (2026-12-16)
 
 This version breaks source compatibility with 1.x. The steps are in [Migrating from 1.x](#migrating-from-1x).
 
@@ -47,8 +47,8 @@ This version breaks source compatibility with 1.x. The steps are in [Migrating f
 
 ```bash
 dotnet remove package eWatson
-dotnet add package eWatson.ValueObjects --prerelease
-dotnet add package eWatson.Mediator --prerelease
+dotnet add package eWatson.ValueObjects
+dotnet add package eWatson.Mediator
 ```
 
 Both bring `eWatson.Primitives` with them. If you need only the base types, add just that one.

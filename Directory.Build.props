@@ -19,7 +19,7 @@
     <NoWarn>$(NoWarn);CS1591;NU1900</NoWarn>
 
     <!-- Package defaults. One version for all packages. -->
-    <Version>2.0.0-preview.1</Version>
+    <Version>2.0.0</Version>
     <Authors>eWatson</Authors>
     <Company>eWatson</Company>
     <Copyright>Copyright (c) 2026 Eduard Skripchenko</Copyright>

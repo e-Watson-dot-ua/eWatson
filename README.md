@@ -38,15 +38,15 @@ After building, the packages are in `./nupkgs`. Reference them in your projects:
 # Add local package source (one-time setup)
 dotnet nuget add source /path/to/eWatson/nupkgs --name eWatson
 
-# Install what you need (a preview version needs --prerelease)
-dotnet add package eWatson.Primitives --prerelease
-dotnet add package eWatson.Mediator --prerelease
+# Install what you need
+dotnet add package eWatson.Primitives
+dotnet add package eWatson.Mediator
 ```
 
 Or reference directly:
 
 ```bash
-dotnet add package eWatson.Primitives --prerelease --source /path/to/eWatson/nupkgs
+dotnet add package eWatson.Primitives --source /path/to/eWatson/nupkgs
 ```
 
 ## Key Patterns

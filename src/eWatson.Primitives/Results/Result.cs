@@ -91,8 +91,14 @@ public sealed class Result : IResult
     /// Creates a success result with a value.
     /// </summary>
     /// <typeparam name="T">The type of the value.</typeparam>
-    /// <param name="value">The success value.</param>
-    public static Result<T> Success<T>(T value) => new(value, true, null);
+    /// <param name="value">The success value. Never null.</param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the value is null. Return a failure, or a <c>Maybe</c> as the value,
+    /// when "nothing found" is a valid answer.
+    /// </exception>
+    public static Result<T> Success<T>(T value) => value is null
+        ? throw new ArgumentNullException(nameof(value), ResultMessages.SuccessResultMustHaveValue())
+        : new(value, true, null);
 
     /// <summary>
     /// Creates a failure result with a value type.

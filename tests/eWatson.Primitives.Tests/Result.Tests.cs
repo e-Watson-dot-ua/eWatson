@@ -54,6 +54,42 @@ public sealed class ResultTests
     }
 
     [Fact]
+    public void Success_NullReference_Throws()
+    {
+        var act = () => Result.Success<string>(null!);
+
+        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+    }
+
+    [Fact]
+    public void Success_NullableStructWithoutValue_Throws()
+    {
+        var act = () => Result.Success<int?>(null);
+
+        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+    }
+
+    [Fact]
+    public void ImplicitConversion_NullValue_Throws()
+    {
+        string? value = null;
+
+        var act = () =>
+        {
+            Result<string> result = value!;
+            return result;
+        };
+
+        act.Should().Throw<ArgumentNullException>().WithParameterName("value");
+    }
+
+    [Fact]
+    public void Success_DefaultOfStruct_IsValue()
+    {
+        Result.Success(0).Value.Should().Be(0);
+    }
+
+    [Fact]
     public void Success_WithValue_ReturnsValue()
     {
         var result = Result.Success(42);

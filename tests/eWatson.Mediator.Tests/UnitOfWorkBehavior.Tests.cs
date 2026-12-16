@@ -54,6 +54,53 @@ public sealed class UnitOfWorkBehaviorTests
     }
 
     [Fact]
+    public async Task SaveThrows_RollsBackAndRethrows()
+    {
+        _unitOfWork.SaveChangesAsync(Arg.Any<CancellationToken>())
+            .Returns(Task.FromException<int>(new InvalidOperationException("save")));
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = _ => Task.FromResult(Result.Success());
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("save");
+        await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
+        await _unitOfWork.DidNotReceive().CommitTransactionAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task CommitThrows_RollsBackAndRethrows()
+    {
+        _unitOfWork.CommitTransactionAsync(Arg.Any<CancellationToken>())
+            .Returns(Task.FromException(new InvalidOperationException("commit")));
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = _ => Task.FromResult(Result.Success());
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("commit");
+        await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RequestCancelled_RollsBackWithTokenThatIsNotCancelled()
+    {
+        using var cts = new CancellationTokenSource();
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = ct =>
+        {
+            cts.Cancel();
+            ct.ThrowIfCancellationRequested();
+            return Task.FromResult(Result.Success());
+        };
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next, cts.Token);
+
+        await act.Should().ThrowAsync<OperationCanceledException>();
+        await _unitOfWork.Received(1).RollbackTransactionAsync(CancellationToken.None);
+    }
+
+    [Fact]
     public async Task NonResultResponse_PassesThrough_WithoutTransaction()
     {
         var behavior = new UnitOfWorkBehavior<FakeCommand, string>(_unitOfWork);

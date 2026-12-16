@@ -20,7 +20,7 @@ namespace eWatson.Mediator.Persistence.Pipeline;
 /// <list type="bullet">
 ///   <item>Begin transaction before calling the next pipeline step.</item>
 ///   <item>Commit transaction and save changes when the response is a successful <see cref="IResult"/>.</item>
-///   <item>Roll back transaction when the response is a failed <see cref="IResult"/> or an exception escapes.</item>
+///   <item>Roll back transaction when the response is a failed <see cref="IResult"/>, or when the handler, saving or committing throws. A cancelled request is rolled back too.</item>
 /// </list>
 /// </para>
 /// <para>
@@ -57,27 +57,28 @@ public sealed class UnitOfWorkBehavior<TRequest, TResponse>(IUnitOfWork unitOfWo
         try
         {
             response = await continuation(ct).ConfigureAwait(false);
+
+            if (response is IResult { IsSuccess: true })
+            {
+                await _unitOfWork.SaveChangesAsync(ct).ConfigureAwait(false);
+                await _unitOfWork.CommitTransactionAsync(ct).ConfigureAwait(false);
+                return response;
+            }
         }
         catch
         {
-            await RollbackAsync(ct).ConfigureAwait(false);
+            await RollbackAsync().ConfigureAwait(false);
             throw;
         }
-        if (response is IResult { IsSuccess: true })
-        {
-            await _unitOfWork.SaveChangesAsync(ct).ConfigureAwait(false);
-            await _unitOfWork.CommitTransactionAsync(ct).ConfigureAwait(false);
-        }
-        else
-        {
-            await RollbackAsync(ct).ConfigureAwait(false);
-        }
 
+        // Failed result. Outside the try: a rollback that throws is not tried twice.
+        await RollbackAsync().ConfigureAwait(false);
         return response;
     }
 
-    private async Task RollbackAsync(CancellationToken ct)
-        => await _unitOfWork.RollbackTransactionAsync(ct).ConfigureAwait(false);
+    // Not the request's token: a cancelled request must still close its transaction.
+    private Task RollbackAsync()
+        => _unitOfWork.RollbackTransactionAsync(CancellationToken.None);
 
     private static bool IsCommand(Type requestType) =>
         typeof(ICommand).IsAssignableFrom(requestType)

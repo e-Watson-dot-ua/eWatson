@@ -215,24 +215,20 @@ public static class ResultExtensions
 
     /// <summary>
     /// Combines multiple results into a single result containing all values.
-    /// If any result fails, returns the first failure.
+    /// If any result fails, returns the errors of all failed results, in their order.
     /// </summary>
     /// <typeparam name="T">The type of the result values.</typeparam>
-    /// <param name="results">The results to combine.</param>
-    public static Result<IEnumerable<T>> Combine<T>(
+    /// <param name="results">The results to combine. None: success with an empty list.</param>
+    public static Result<IReadOnlyList<T>> Combine<T>(
         this IEnumerable<Result<T>> results)
     {
         var resultList = results.ToList();
-        var firstFailure = resultList.FirstOrDefault(r => r.IsFailure);
+        var errors = resultList.SelectMany(r => r.Errors).ToList();
 
-        if (firstFailure is not null)
-        {
-            return firstFailure.ErrorDetails is not null
-                ? Result.Failure<IEnumerable<T>>(firstFailure.ErrorDetails)
-                : Result.Failure<IEnumerable<T>>(firstFailure.ErrorMessage!);
-        }
-
-        return Result.Success(resultList.Select(r => r.Value));
+        // A failed result always has an error, a successful one never does.
+        return errors.Count > 0
+            ? Result.Failure<IReadOnlyList<T>>(errors)
+            : Result.Success<IReadOnlyList<T>>(resultList.Select(r => r.Value).ToList());
     }
 
     private static Result<TOut> PropagateFailure<TIn, TOut>(IResult<TIn> result)

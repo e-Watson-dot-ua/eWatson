@@ -202,6 +202,42 @@ public sealed class ResultExtensionsTests
     }
 
     [Fact]
+    public void Combine_SeveralFailures_KeepsAllErrorsInOrder()
+    {
+        var name = ResultError.Validation("name is empty", "Name");
+        var email = ResultError.Validation("email is wrong", "Email");
+        var phone = ResultError.Validation("phone is wrong", "Phone");
+        var results = new[]
+        {
+            Result.Failure<int>(name),
+            Result.Success(2),
+            Result.Failure<int>([email, phone])
+        };
+
+        var combined = results.Combine();
+
+        combined.Errors.Should().Equal(name, email, phone);
+        combined.ErrorMessage.Should().Be("name is empty; email is wrong; phone is wrong");
+    }
+
+    [Fact]
+    public void Combine_AllSuccess_ReturnsReadyList()
+    {
+        var combined = new[] { Result.Success(1), Result.Success(2) }.Combine();
+
+        combined.Value.Should().BeAssignableTo<IReadOnlyList<int>>();
+    }
+
+    [Fact]
+    public void Combine_NoResults_ReturnsEmptySuccess()
+    {
+        var combined = Array.Empty<Result<int>>().Combine();
+
+        combined.IsSuccess.Should().BeTrue();
+        combined.Value.Should().BeEmpty();
+    }
+
+    [Fact]
     public void NullableToResult_WithValue_ReturnsSuccess()
     {
         string? value = "hello";

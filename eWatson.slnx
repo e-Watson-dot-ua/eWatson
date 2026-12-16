@@ -1,12 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/eWatson.Persistence.Abstractions/eWatson.Persistence.Abstractions.csproj" />
     <Project Path="src/eWatson.Primitives/eWatson.Primitives.csproj" />
     <Project Path="src/eWatson.ValueObjects/eWatson.ValueObjects.csproj" />
     <Project Path="src/eWatson/eWatson.csproj" />
-    <Project Path="src/eWatson.Mediator.Abstractions/eWatson.Mediator.Abstractions.csproj" />
     <Project Path="src/eWatson.Mediator/eWatson.Mediator.csproj" />
-    <Project Path="src/eWatson.Mediator.Persistence/eWatson.Mediator.Persistence.csproj" />
     <Project Path="src/eWatson.Events/eWatson.Events.csproj" />
   </Folder>
   <Folder Name="/tests/">

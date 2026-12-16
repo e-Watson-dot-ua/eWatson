@@ -1,6 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="..\eWatson.Mediator.Abstractions\eWatson.Mediator.Abstractions.csproj" />
     <ProjectReference Include="..\eWatson.Primitives\eWatson.Primitives.csproj" />
   </ItemGroup>
   <ItemGroup>

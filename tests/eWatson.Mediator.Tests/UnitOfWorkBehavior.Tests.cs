@@ -1,7 +1,7 @@
 using eWatson.Mediator.Abstractions;
 using eWatson.Mediator.Persistence.Pipeline;
 using eWatson.Mediator.Tests.Fakes;
-using eWatson.Persistence.Abstractions.UnitOfWork;
+using eWatson.Mediator.Persistence;
 using eWatson.Primitives.Results;
 
 namespace eWatson.Mediator.Tests;

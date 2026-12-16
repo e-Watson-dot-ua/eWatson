@@ -1,7 +1,7 @@
 using eWatson.Mediator.Abstractions;
 using eWatson.Mediator.Extensions;
 using eWatson.Mediator.Persistence.Extensions;
-using eWatson.Persistence.Abstractions.UnitOfWork;
+using eWatson.Mediator.Persistence;
 using eWatson.Primitives.Results;
 using Microsoft.Extensions.DependencyInjection;
 

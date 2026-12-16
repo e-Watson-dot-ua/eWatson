@@ -30,12 +30,11 @@ dotnet test --filter "FullyQualifiedName~GuardAgainstNullTests"
 The solution is split into thin, focused library projects that depend on each other in one direction:
 
 ```
-eWatson.Persistence.Abstractions  ← IUnitOfWork
 eWatson.Primitives            ← Entity<TId>, AggregateRoot<TId>, ValueObject, DomainEvent and their interfaces, pagination, Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
 eWatson.ValueObjects          ← ready-made value objects: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
-eWatson.Mediator.Abstractions ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
 eWatson.Mediator              ← Mediator implementation, DI registration (AddMediator), pipeline wiring
-eWatson.Mediator.Persistence  ← UnitOfWorkBehavior<TRequest,TResponse> + AddMediatorUnitOfWork()
+  Abstractions/               ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
+  Persistence/                ← IUnitOfWork, UnitOfWorkBehavior<TRequest,TResponse>, AddMediatorUnitOfWork()
 eWatson.Events                ← Built-in DomainEventDispatcher + AddDomainEventDispatching() DI extension
 src/eWatson                   ← umbrella project that re-exports all of the above as one NuGet package
 ```

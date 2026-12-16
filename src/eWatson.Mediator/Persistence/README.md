@@ -1,4 +1,4 @@
-# eWatson.Mediator.Persistence
+# Transactions around commands (eWatson.Mediator.Persistence)
 
 Provides a mediator pipeline behaviour that wraps command execution in a database transaction using the Unit of Work pattern.
 
@@ -7,38 +7,38 @@ Provides a mediator pipeline behaviour that wraps command execution in a databas
 | Type | Description |
 |---|---|
 | `UnitOfWorkBehavior<TRequest,TResponse>` | Pipeline behaviour — begins, commits, or rolls back a transaction around each command |
-| `AddEWatsonMediatorUnitOfWork()` | `IServiceCollection` extension to register the behaviour |
+| `AddMediatorUnitOfWork()` | `IServiceCollection` extension to register the behaviour |
 
 ## When to use it
 
-Use this package when:
+Use it when:
 - You use `eWatson.Mediator` to dispatch commands
 - Your infrastructure layer implements `IUnitOfWork` (e.g. wrapping `DbContext`)
 - You want automatic transaction management — begin before the handler runs, commit on success, roll back on failure or exception
 
-You do **not** need this package for query-only pipelines. `UnitOfWorkBehavior` is a no-op for any `TResponse` that does not implement `IResult`.
+You do **not** need it for query-only pipelines. `UnitOfWorkBehavior` is a no-op for any `TResponse` that does not implement `IResult`.
 
 ## Pipeline position
 
-Register **after** `AddEWatsonMediator` so the UoW behaviour executes closest to the handler:
+Register **after** `AddMediator` so the UoW behaviour executes closest to the handler:
 
 ```
 ExceptionHandling → Logging → Validation → UnitOfWork → Handler
 ```
 
 ```csharp
-services.AddEWatsonMediator(opts => { ... })
-        .AddEWatsonMediatorUnitOfWork();
+services.AddMediator(opts => { ... })
+        .AddMediatorUnitOfWork();
 ```
 
 ## Prerequisites
 
-Register your own `IUnitOfWork` implementation before calling `AddEWatsonMediatorUnitOfWork`:
+Register your own `IUnitOfWork` implementation before calling `AddMediatorUnitOfWork`:
 
 ```csharp
 services.AddScoped<IUnitOfWork, AppDbContext>();
-services.AddEWatsonMediator(...)
-        .AddEWatsonMediatorUnitOfWork();
+services.AddMediator(...)
+        .AddMediatorUnitOfWork();
 ```
 
 ## Transaction lifecycle
@@ -47,4 +47,4 @@ services.AddEWatsonMediator(...)
 |---|---|
 | Handler succeeds (`IResult.IsSuccess == true`) | `SaveChangesAsync` then `CommitTransactionAsync` |
 | Handler returns failure (`IResult.IsSuccess == false`) | `RollbackTransactionAsync` |
-| Handler throws an exception | `RollbackTransactionAsync`, then rethrows |
+| The handler, saving or committing throws; the request is cancelled | `RollbackTransactionAsync`, then rethrows |

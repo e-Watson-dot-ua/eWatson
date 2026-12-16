@@ -1,4 +1,4 @@
-namespace eWatson.Persistence.Abstractions.UnitOfWork;
+namespace eWatson.Mediator.Persistence;
 
 /// <summary>
 /// Represents a unit of work pattern for managing transactional boundaries.

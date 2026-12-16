@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using eWatson.Abstractions.Specifications;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Abstractions.Tests.Specifications;
 
@@ -35,8 +35,8 @@ public class SpecificationTests
         Expression<Func<TestEntity, bool>>? result = spec;
 
         // Assert
-        result.Should().NotBeNull();
-        result.Should().BeSameAs(expectedCriteria);
+        result.ShouldNotBeNull();
+        result.ShouldBeSameAs(expectedCriteria);
     }
 
     [Fact]
@@ -54,9 +54,9 @@ public class SpecificationTests
         Expression<Func<TestEntity, bool>> result = spec!;
 
         // Assert — default criteria matches everything
-        result.Should().NotBeNull();
+        result.ShouldNotBeNull();
         var matched = entities.AsQueryable().Where(result).ToList();
-        matched.Should().HaveCount(2);
+        matched.Count.ShouldBe(2);
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class SpecificationTests
         Expression<Func<TestEntity, bool>>? result = spec;
 
         // Assert
-        result.Should().BeNull();
+        result.ShouldBeNull();
     }
 
     [Fact]
@@ -90,8 +90,8 @@ public class SpecificationTests
         var result = entities.AsQueryable().Where(expression).ToList();
 
         // Assert
-        result.Should().HaveCount(2);
-        result.Should().AllSatisfy(e => e.IsActive.Should().BeTrue());
+        result.Count.ShouldBe(2);
+        result.ShouldAllBe(e => e.IsActive);
     }
 
     [Fact]
@@ -106,8 +106,8 @@ public class SpecificationTests
         Expression<Func<TestEntity, bool>>? result = spec;
 
         // Assert
-        result.Should().NotBeNull();
-        result.Should().BeSameAs(complexCriteria);
+        result.ShouldNotBeNull();
+        result.ShouldBeSameAs(complexCriteria);
 
         // Verify the expression works
         var compiledExpression = result!.Compile();
@@ -116,14 +116,14 @@ public class SpecificationTests
             Id = 1,
             Name = "TestEntity",
             IsActive = true
-        }).Should().BeTrue();
+        }).ShouldBeTrue();
 
         compiledExpression(new TestEntity
         {
             Id = 2,
             Name = "OtherEntity",
             IsActive = true
-        }).Should().BeFalse();
+        }).ShouldBeFalse();
     }
 
     [Fact]
@@ -137,9 +137,9 @@ public class SpecificationTests
         var compiled = expression?.Compile();
 
         // Assert
-        compiled.Should().NotBeNull();
-        compiled!(new TestEntity { Id = 15 }).Should().BeTrue();
-        compiled(new TestEntity { Id = 5 }).Should().BeFalse();
+        compiled.ShouldNotBeNull();
+        compiled!(new TestEntity { Id = 15 }).ShouldBeTrue();
+        compiled(new TestEntity { Id = 5 }).ShouldBeFalse();
     }
 
     [Fact]
@@ -154,7 +154,7 @@ public class SpecificationTests
         var propertyResult = spec.Criteria;
 
         // Assert
-        implicitResult.Should().BeSameAs(propertyResult);
-        implicitResult.Should().BeSameAs(criteria);
+        implicitResult.ShouldBeSameAs(propertyResult);
+        implicitResult.ShouldBeSameAs(criteria);
     }
 }

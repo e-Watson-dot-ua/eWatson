@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using eWatson.Abstractions.Specifications.Pagination;
+using eWatson.Abstractions.Pagination;
 
 namespace eWatson.Primitives.Results;
 

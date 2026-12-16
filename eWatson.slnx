@@ -13,7 +13,6 @@
     <Project Path="src/eWatson.Events/eWatson.Events.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/eWatson.Abstractions.Tests/eWatson.Abstractions.Tests.csproj" />
     <Project Path="tests/eWatson.Guards.Tests/eWatson.Guards.Tests.csproj" />
     <Project Path="tests/eWatson.Mediator.Tests/eWatson.Mediator.Tests.csproj" />
     <Project Path="tests/eWatson.Primitives.Tests/eWatson.Primitives.Tests.csproj" />

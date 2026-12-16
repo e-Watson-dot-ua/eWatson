@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Specifications.Pagination;
+namespace eWatson.Abstractions.Pagination;
 
 /// <summary>
 /// Contains pagination metadata for a paged result set.

@@ -1,4 +1,4 @@
-namespace eWatson.Abstractions.Specifications.Pagination;
+namespace eWatson.Abstractions.Pagination;
 
 /// <summary>
 /// Represents pagination parameters with a 1-based page number and page size.

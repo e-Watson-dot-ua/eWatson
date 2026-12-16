@@ -6,8 +6,8 @@ A private .NET Core NuGet package containing foundational domain building blocks
 
 The eWatson package includes all the following components in a single package:
 
-- **Abstractions** - Core interfaces and contracts (entities, value objects, results, events, specifications, pagination)
-- **Persistence.Abstractions** - Repository patterns (read/write/combined) and unit of work
+- **Abstractions** - Core interfaces and contracts (entities, value objects, results, events, pagination)
+- **Persistence.Abstractions** - Unit of work (`IUnitOfWork`); repositories are defined by each project
 - **Primitives** - Result pattern, Maybe pattern, PagedResult, and functional extensions
 - **Guards** - Validation and guard clauses for defensive programming
 - **Entities** - Entity and aggregate root base classes with domain event support
@@ -54,14 +54,6 @@ dotnet add package eWatson --source /path/to/eWatson/nupkgs
 ```
 
 ## Key Patterns
-
-### Repository Pattern (CQRS-Ready)
-
-Three repository interfaces for flexible data access:
-
-- **`IWriteRepository<T>`** - Command operations (Add, Update, Remove)
-- **`IReadRepository<T, TId>`** - Query operations (GetById, Find, Count) — returns `Maybe<T>` for explicit optionality
-- **`IRepository<T, TId>`** - Combined interface extending both (full CRUD)
 
 ### Result Pattern
 
@@ -171,22 +163,6 @@ var empty = PagedResult<OrderDto>.Empty(paging);
 
 // Project items
 PagedResult<OrderSummary> summaries = paged.Map(dto => new OrderSummary(dto));
-```
-
-### Specification Pattern
-
-Encapsulate business rules and queries:
-
-```csharp
-public class ActiveCustomersSpec : Specification<Customer>
-{
-    public ActiveCustomersSpec()
-    {
-        Where(c => c.IsActive && !c.IsDeleted);
-    }
-}
-
-var customers = await _repository.FindAsync(new ActiveCustomersSpec(), ct);
 ```
 
 ### Mediator Pattern (CQRS)

@@ -30,8 +30,8 @@ dotnet test --filter "FullyQualifiedName~GuardAgainstNullTests"
 The solution is split into thin, focused library projects that depend on each other in one direction:
 
 ```
-eWatson.Abstractions          ← core DDD interfaces (entities, specs, events, results, pagination)
-eWatson.Persistence.Abstractions  ← IReadRepository<T,TId>, IWriteRepository<T>, IRepository<T,TId>, IUnitOfWork
+eWatson.Abstractions          ← core DDD interfaces (entities, events, results, pagination)
+eWatson.Persistence.Abstractions  ← IUnitOfWork
 eWatson.Primitives            ← Result, Maybe, PagedResult, ResultError, functional extensions
 eWatson.Guards                ← Guard.Against.* static guard clauses (throws GuardException)
 eWatson.Entities              ← Entity<TId>, AggregateRoot<TId>, DomainEvent base types
@@ -55,11 +55,7 @@ src/eWatson                   ← umbrella project that re-exports all of the ab
 
 **Maybe pattern** — `Maybe<T>` is a readonly struct for explicit optionality. Use the non-generic `Maybe` class for factory methods: `Maybe.Some(value)`, `Maybe.None<T>()`. Never use `Maybe<T>.Some` or `Maybe<T>.None` directly — the non-generic `Maybe` class avoids CA1000 and provides cleaner API. Files live in `src/eWatson.Primitives/Maybes/`.
 
-**Persistence abstractions** — `IReadRepository<T,TId>.GetByIdAsync` and `FindFirstAsync` return `Task<Maybe<T>>` instead of `Task<T?>`. This makes optionality explicit and composable with the Maybe extensions.
-
 **Guard clauses** — `Guard` is a static partial class split across `Guard.cs` (entry point) and `Guard.Against.cs` (all methods). All guards throw `GuardException`. Use `[CallerArgumentExpression]` — parameter name is inferred automatically. New guard methods belong in `Guard.Against.cs` or in a new `Guard.*.cs` partial.
-
-**Specification pattern** — Inherit from `Specification<T>` and call the protected builder methods in the constructor: `Where`, `AddInclude`, `AddOrderBy`, `ApplyPaging`, `EnableDistinct`. `AsNoTracking` defaults to `true`. Supports composition via `CombineWith`, `CombineWithOr`, and `Invert`.
 
 **Mediator pipeline** — Fixed execution order (outermost → innermost):
 ```

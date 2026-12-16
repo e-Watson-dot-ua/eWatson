@@ -2,7 +2,7 @@ using System.Reflection;
 using eWatson.Primitives.Events;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace eWatson.Events.Extensions;
+namespace eWatson.Mediator.Events.Extensions;
 
 /// <summary>
 /// Extension methods for registering domain event dispatching in an

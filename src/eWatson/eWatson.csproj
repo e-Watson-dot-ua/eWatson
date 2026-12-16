@@ -18,7 +18,6 @@
     <ProjectReference Include="..\eWatson.Primitives\eWatson.Primitives.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\eWatson.ValueObjects\eWatson.ValueObjects.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\eWatson.Mediator\eWatson.Mediator.csproj" PrivateAssets="All" />
-    <ProjectReference Include="..\eWatson.Events\eWatson.Events.csproj" PrivateAssets="All" />
   </ItemGroup>
 
   <!-- Declare runtime dependencies that must be pulled transitively by consumers -->

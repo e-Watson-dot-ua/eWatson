@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 
-namespace eWatson.Events;
+namespace eWatson.Mediator.Events;
 
 /// <summary>
 /// Default implementation of <see cref="IDomainEventDispatcher"/> that resolves

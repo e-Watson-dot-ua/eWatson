@@ -34,8 +34,8 @@ eWatson.Primitives            ← Entity<TId>, AggregateRoot<TId>, ValueObject, 
 eWatson.ValueObjects          ← ready-made value objects: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
 eWatson.Mediator              ← Mediator implementation, DI registration (AddMediator), pipeline wiring
   Abstractions/               ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
+  Events/                     ← built-in DomainEventDispatcher, AddDomainEventDispatching()
   Persistence/                ← IUnitOfWork, UnitOfWorkBehavior<TRequest,TResponse>, AddMediatorUnitOfWork()
-eWatson.Events                ← Built-in DomainEventDispatcher + AddDomainEventDispatching() DI extension
 src/eWatson                   ← umbrella project that re-exports all of the above as one NuGet package
 ```
 

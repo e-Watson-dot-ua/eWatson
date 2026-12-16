@@ -8,7 +8,7 @@ The eWatson package includes all the following components in a single package:
 
 - **Primitives** - Base classes (`Entity`, `AggregateRoot`, `ValueObject`, `DomainEvent`) and their interfaces, Result pattern, Maybe pattern, pagination, functional extensions, and guard clauses
 - **ValueObjects** - Ready-made value objects (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
-- **Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline; optional database transaction around commands (`IUnitOfWork`, implemented by each project)
+- **Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline; optional database transaction around commands (`IUnitOfWork`, implemented by each project) and dispatching of domain events
 
 ## Framework Targeting
 

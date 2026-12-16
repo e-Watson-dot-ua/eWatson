@@ -1,8 +1,8 @@
 using eWatson.Primitives.Events;
-using eWatson.Events.Extensions;
+using eWatson.Mediator.Events.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace eWatson.Events.Tests;
+namespace eWatson.Mediator.Tests.Events;
 
 public sealed class DomainEventDispatcherTests
 {

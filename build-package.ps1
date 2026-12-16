@@ -8,7 +8,7 @@
 
 .PARAMETER Version
     Override the package version. If not specified, uses version from
-    src/eWatson/eWatson.csproj.
+    Directory.Build.props.
 
 .PARAMETER Configuration
     Build configuration (Debug or Release). Default is Release.
@@ -21,7 +21,7 @@
 
 .PARAMETER SkipBuild
     Skip the explicit solution build step. The pack step still builds the
-    packable project so project-reference outputs can be collected correctly.
+    packed projects.
     Default is false.
 
 .EXAMPLE
@@ -29,7 +29,7 @@
     Build and pack eWatson with Release configuration.
 
 .EXAMPLE
-    .\build-package.ps1 -Version 1.0.1-preview
+    .\build-package.ps1 -Version 2.0.0-preview.2
     Build and pack with a specific version.
 
 .EXAMPLE
@@ -64,7 +64,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $OutputDir = Join-Path $PSScriptRoot 'nupkgs'
 $SolutionFile = Join-Path $PSScriptRoot 'eWatson.slnx'
-$ProjectPath = Join-Path $PSScriptRoot 'src\eWatson\eWatson.csproj'
 
 # Helper function to write colored output
 function Write-Step {
@@ -145,18 +144,17 @@ if ($Version) {
     $packArgs += "-p:Version=$Version"
 }
 
-# Pack eWatson project
-Write-Step "Creating NuGet package"
+# Pack all library projects (test projects are not packable)
+Write-Step "Creating NuGet packages"
 
-Write-Host "Packing eWatson..." -ForegroundColor Yellow
-& dotnet pack $ProjectPath @packArgs
+& dotnet pack $SolutionFile @packArgs
 
 if ($LASTEXITCODE -ne 0) {
-    Write-Error-Message "Failed to pack eWatson"
+    Write-Error-Message "Pack failed"
     exit $LASTEXITCODE
 }
 
-Write-Success "Package created successfully"
+Write-Success "Packages created successfully"
 
 # Display created packages
 Write-Step "Created packages"

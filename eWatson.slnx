@@ -2,7 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/eWatson.Primitives/eWatson.Primitives.csproj" />
     <Project Path="src/eWatson.ValueObjects/eWatson.ValueObjects.csproj" />
-    <Project Path="src/eWatson/eWatson.csproj" />
     <Project Path="src/eWatson.Mediator/eWatson.Mediator.csproj" />
   </Folder>
   <Folder Name="/tests/">

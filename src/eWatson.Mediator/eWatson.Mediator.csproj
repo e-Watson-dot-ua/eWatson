@@ -1,4 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>In-process mediator: commands, queries and notifications with a pipeline, transactions around commands, dispatching of domain events.</Description>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\eWatson.Primitives\eWatson.Primitives.csproj" />
   </ItemGroup>

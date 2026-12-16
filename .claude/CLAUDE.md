@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-**eWatson** is a private .NET 10 NuGet package of foundational DDD building blocks. All library projects live under `src/` and are bundled into a single `eWatson` NuGet package by `src/eWatson/eWatson.csproj`. Tests live under `tests/`.
+**eWatson** is a family of .NET 10 NuGet packages with foundational DDD building blocks. Every project under `src/` is a package of its own; the common version is in `Directory.Build.props`. Tests live under `tests/`.
 
 ## Commands
 
@@ -21,7 +21,7 @@ dotnet test --filter "FullyQualifiedName~GuardAgainstNullTests"
 
 # Build & pack NuGet (outputs to ./nupkgs)
 .\build-package.ps1                        # Release, with symbols
-.\build-package.ps1 -Version 1.2.0-preview # specific version
+.\build-package.ps1 -Version 2.0.0-preview.2 # specific version
 .\build-package.ps1 -Configuration Debug
 ```
 
@@ -36,7 +36,6 @@ eWatson.Mediator              ← Mediator implementation, DI registration (AddM
   Abstractions/               ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
   Events/                     ← built-in DomainEventDispatcher, AddDomainEventDispatching()
   Persistence/                ← IUnitOfWork, UnitOfWorkBehavior<TRequest,TResponse>, AddMediatorUnitOfWork()
-src/eWatson                   ← umbrella project that re-exports all of the above as one NuGet package
 ```
 
 ### File naming conventions

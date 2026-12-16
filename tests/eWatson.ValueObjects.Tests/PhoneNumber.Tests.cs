@@ -34,6 +34,28 @@ public sealed class PhoneNumberTests
         phone.IsInternational.Should().BeTrue();
     }
 
+    [Theory]
+    [InlineData("202.555.1234")]
+    [InlineData(" 202 555-1234 ")]
+    [InlineData("(202)\u00A0555\u20131234")] // no-break space, en dash: pasted from a document
+    public void Separators_AreRemoved(string input)
+    {
+        new PhoneNumber(input).Value.Should().Be("2025551234");
+    }
+
+    [Theory]
+    [InlineData("call abc 1234567 now")]
+    [InlineData("2025551234 ext 5")]
+    [InlineData("202/555/1234")]
+    [InlineData("202+5551234")]
+    [InlineData("\u0661\u0662\u0663\u0664\u0665\u0666\u0667")] // Arabic-Indic digits
+    public void OtherCharacters_Throw(string input)
+    {
+        var act = () => new PhoneNumber(input);
+
+        act.Should().Throw<GuardException>().WithMessage("*can only contain*");
+    }
+
     [Fact]
     public void ShortInternationalNumber_CreatesSuccessfully()
     {

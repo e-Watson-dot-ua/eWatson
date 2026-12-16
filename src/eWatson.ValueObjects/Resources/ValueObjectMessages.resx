@@ -47,7 +47,7 @@
     <value>Email address is not in a valid format.</value>
   </data>
   <data name="PhoneNumberInvalidCharacters" xml:space="preserve">
-    <value>Phone number can only contain digits and optional '+' prefix.</value>
+    <value>Phone number can only contain digits, an optional '+' prefix, spaces, brackets, dots and hyphens.</value>
   </data>
   <data name="PhoneNumberInvalidLength" xml:space="preserve">
     <value>Phone number must be between {0} and {1} digits.</value>

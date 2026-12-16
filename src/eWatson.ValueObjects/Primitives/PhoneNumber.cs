@@ -17,8 +17,14 @@ public sealed partial class PhoneNumber : ValueObject
     private const int MinDigits = 7;
     private const int MaxDigits = 15; // E.164 standard
 
-    [GeneratedRegex(@"^\+?\d+$")]
+    // [0-9], not \d: \d also matches digits of other scripts.
+    [GeneratedRegex(@"^\+?[0-9]+$")]
     private static partial Regex PhoneRegex();
+
+    // Removed from the input: spaces, brackets, dots, hyphens and dashes (U+2010 to U+2013).
+    // Anything else stays and fails PhoneRegex.
+    [GeneratedRegex(@"[\s().\-\u2010-\u2013]")]
+    private static partial Regex SeparatorRegex();
 
     private readonly bool _isInternational;
 
@@ -46,7 +52,10 @@ public sealed partial class PhoneNumber : ValueObject
     /// <summary>
     /// Initializes a new instance of the <see cref="PhoneNumber"/> class.
     /// </summary>
-    /// <param name="value">The phone number string.</param>
+    /// <param name="value">
+    /// The phone number string. Spaces, brackets, dots and hyphens are removed;
+    /// letters and other characters are rejected.
+    /// </param>
     /// <exception cref="Guards.Exceptions.GuardException">
     /// Thrown when the phone number is null, empty, contains invalid
     /// characters, or has an invalid length.
@@ -55,7 +64,7 @@ public sealed partial class PhoneNumber : ValueObject
     {
         Guard.Against.NullOrWhiteSpace(value);
 
-        var normalized = NormalizePhoneNumber(value);
+        var normalized = SeparatorRegex().Replace(value, string.Empty);
 
         Guard.Against.False(
             PhoneRegex().IsMatch(normalized),
@@ -114,13 +123,6 @@ public sealed partial class PhoneNumber : ValueObject
     /// <param name="phoneNumber">The phone number to convert.</param>
     public static implicit operator string(PhoneNumber phoneNumber)
         => phoneNumber.Value;
-
-    private static string NormalizePhoneNumber(string value)
-    {
-        var normalized = new string(
-            value.Where(c => char.IsDigit(c) || c == '+').ToArray());
-        return normalized;
-    }
 
     private string FormatInternational()
     {

@@ -136,8 +136,8 @@ Functional extensions (`Match`, `Map`, `Bind`, `Where`, `OrElse`, `Tap`, `ToResu
 
 ```csharp
 string name = maybe.Match(
-    onSome: c => c.Name,
-    onNone: () => "Unknown");
+    some: c => c.Name,
+    none: () => "Unknown");
 
 Maybe<string> email = maybe
     .Where(c => c.IsActive)

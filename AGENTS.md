@@ -65,7 +65,7 @@ src/eWatson                   ← umbrella project that re-exports all of the ab
 ```
 ExceptionHandling → Logging → Validation → UnitOfWork → Handler
 ```
-`ExceptionHandling` and `Logging` are on by default; `Validation` is opt-in (`EnableValidationBehavior = true`). `UnitOfWork` is registered separately via `AddMediatorUnitOfWork()`. Validation is done by implementing `IRequestValidator<TRequest>` — all validators for a given request type are resolved from DI and run before the handler.
+`Logging` is on by default; `ExceptionHandling` and `Validation` are opt-in (`EnableExceptionHandlingBehavior = true`, `EnableValidationBehavior = true`). Without `ExceptionHandling`, an exception from a handler reaches the caller. `UnitOfWork` is registered separately via `AddMediatorUnitOfWork()`. Validation is done by implementing `IRequestValidator<TRequest>` — all validators for a given request type are resolved from DI and run before the handler.
 
 **Command vs Query distinction** — Commands implement `ICommand` (void) or `ICommand<TValue>` (returns `Result<TValue>`). Queries implement `IQuery<TResponse>` (returns `Result<TResponse>`). Both are subtypes of `IRequest<TResponse>`. The `UnitOfWorkBehavior` is a no-op unless `TResponse` implements `IResult`.
 

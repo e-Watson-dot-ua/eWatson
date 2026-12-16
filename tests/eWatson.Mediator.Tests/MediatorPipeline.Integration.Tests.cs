@@ -92,6 +92,23 @@ public sealed class MediatorPipelineIntegrationTests
         await unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
         await unitOfWork.DidNotReceive().CommitTransactionAsync(Arg.Any<CancellationToken>());
     }
+
+    [Fact]
+    public async Task HandlerException_DefaultOptions_RollsBackUnitOfWork_AndReachesTheCaller()
+    {
+        var unitOfWork = Substitute.For<IUnitOfWork>();
+        var services = new ServiceCollection();
+        services.AddMediator(assemblies: typeof(MediatorPipelineIntegrationTests).Assembly);
+        services.AddMediatorUnitOfWork();
+        services.AddSingleton(unitOfWork);
+
+        var mediator = services.BuildServiceProvider().GetRequiredService<IMediator>();
+
+        var act = async () => await mediator.SendAsync(new ThrowingPipelineCommand("boom"));
+
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldBe("boom");
+        await unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
+    }
 }
 
 file sealed record PipelineValueCommand(string Value) : ICommand<int>;

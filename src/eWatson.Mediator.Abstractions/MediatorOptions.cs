@@ -16,10 +16,14 @@ public sealed class MediatorOptions
     /// <summary>
     /// Gets or sets a value indicating whether the built-in exception-handling behaviour
     /// is registered. When <see langword="true"/>, unhandled exceptions from handlers
-    /// are caught and converted to a failure <c>Result</c>.
-    /// Defaults to <see langword="true"/>.
+    /// are caught, logged and converted to a failure <c>Result</c>.
+    /// Defaults to <see langword="false"/>.
     /// </summary>
-    public bool EnableExceptionHandlingBehavior { get; set; } = true;
+    /// <remarks>
+    /// Off by default: an exception is a defect or an outage, not an expected failure. It goes on
+    /// to the caller, for example to the application's own exception handler.
+    /// </remarks>
+    public bool EnableExceptionHandlingBehavior { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the built-in logging behaviour is registered.

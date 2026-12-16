@@ -201,7 +201,7 @@ services.AddMediator(
     {
         o.EnableValidationBehavior = true;   // off by default
         o.EnableLoggingBehavior    = true;   // on by default
-        o.EnableExceptionHandlingBehavior = true; // on by default
+        o.EnableExceptionHandlingBehavior = true; // off by default: exceptions reach the caller
         o.PublishStrategy = NotificationPublishStrategy.Sequential;
     },
     typeof(Program).Assembly);

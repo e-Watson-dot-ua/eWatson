@@ -1,23 +1,18 @@
 # eWatson
 
-A private .NET Core NuGet package containing foundational domain building blocks for internal projects.
+Foundational building blocks for .NET projects: a small family of NuGet packages. Take only the ones you need.
 
 ## What's Included
 
-The eWatson package includes all the following components in a single package:
+Every package has the same version; `ValueObjects` and `Mediator` bring `Primitives` with them.
 
-- **Abstractions** - Core interfaces and contracts (entities, value objects, results, events, specifications, pagination)
-- **Persistence.Abstractions** - Repository patterns (read/write/combined) and unit of work
-- **Primitives** - Result pattern, Maybe pattern, PagedResult, and functional extensions
-- **Guards** - Validation and guard clauses for defensive programming
-- **Entities** - Entity and aggregate root base classes with domain event support
-- **ValueObjects** - Value object base classes and primitives (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
-- **Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline
-- **Mediator.Persistence** - Unit-of-work pipeline behaviour that wraps commands in a database transaction
+- **eWatson.Primitives** - Base classes (`Entity`, `AggregateRoot`, `ValueObject`, `DomainEvent`) and their interfaces, Result pattern, Maybe pattern, pagination, functional extensions, and guard clauses
+- **eWatson.ValueObjects** - Ready-made value objects (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
+- **eWatson.Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline; optional database transaction around commands (`IUnitOfWork`, implemented by each project) and dispatching of domain events
 
 ## Framework Targeting
 
-The package currently targets `net10.0` only.
+The packages currently target `net10.0` only.
 
 This is an intentional trade-off for now: it keeps the library aligned with the
 latest language/runtime features used across the codebase and avoids the extra
@@ -37,31 +32,24 @@ evaluate.
 
 ## Installation
 
-After building, the package is output to `./nupkgs`. Reference it in your projects:
+After building, the packages are in `./nupkgs`. Reference them in your projects:
 
 ```bash
 # Add local package source (one-time setup)
 dotnet nuget add source /path/to/eWatson/nupkgs --name eWatson
 
-# Install the package
-dotnet add package eWatson
+# Install what you need (a preview version needs --prerelease)
+dotnet add package eWatson.Primitives --prerelease
+dotnet add package eWatson.Mediator --prerelease
 ```
 
 Or reference directly:
 
 ```bash
-dotnet add package eWatson --source /path/to/eWatson/nupkgs
+dotnet add package eWatson.Primitives --prerelease --source /path/to/eWatson/nupkgs
 ```
 
 ## Key Patterns
-
-### Repository Pattern (CQRS-Ready)
-
-Three repository interfaces for flexible data access:
-
-- **`IWriteRepository<T>`** - Command operations (Add, Update, Remove)
-- **`IReadRepository<T, TId>`** - Query operations (GetById, Find, Count) — returns `Maybe<T>` for explicit optionality
-- **`IRepository<T, TId>`** - Combined interface extending both (full CRUD)
 
 ### Result Pattern
 
@@ -87,6 +75,27 @@ ResultError.Unauthorized();
 ResultError.Forbidden();
 ResultError.Conflict("Order already exists");
 ResultError.Internal();
+```
+
+Each factory sets `ResultError.Kind` (`ErrorKind`). Decide by the kind, not by the text of the code:
+
+```csharp
+int status = error.Kind switch
+{
+    ErrorKind.Validation   => 400,
+    ErrorKind.Unauthorized => 401,
+    ErrorKind.Forbidden    => 403,
+    ErrorKind.NotFound     => 404,
+    ErrorKind.Conflict     => 409,
+    ErrorKind.Internal     => 500,
+    _                      => 400,
+};
+```
+
+An error with a code of your own:
+
+```csharp
+new ResultError(ErrorKind.Conflict, "orders.order.duplicate", "Order already exists");
 ```
 
 `Result<T>` supports implicit conversions — return a value or a `ResultError` directly:
@@ -152,22 +161,6 @@ var empty = PagedResult<OrderDto>.Empty(paging);
 PagedResult<OrderSummary> summaries = paged.Map(dto => new OrderSummary(dto));
 ```
 
-### Specification Pattern
-
-Encapsulate business rules and queries:
-
-```csharp
-public class ActiveCustomersSpec : Specification<Customer>
-{
-    public ActiveCustomersSpec()
-    {
-        Where(c => c.IsActive && !c.IsDeleted);
-    }
-}
-
-var customers = await _repository.FindAsync(new ActiveCustomersSpec(), ct);
-```
-
 ### Mediator Pattern (CQRS)
 
 In-process mediator for dispatching commands, queries, and notifications through a composable pipeline.
@@ -180,7 +173,7 @@ services.AddMediator(
     {
         o.EnableValidationBehavior = true;   // off by default
         o.EnableLoggingBehavior    = true;   // on by default
-        o.EnableExceptionHandlingBehavior = true; // on by default
+        o.EnableExceptionHandlingBehavior = true; // off by default: exceptions reach the caller
         o.PublishStrategy = NotificationPublishStrategy.Sequential;
     },
     typeof(Program).Assembly);
@@ -291,33 +284,33 @@ standards implementations:
 
 ## Releasing a New Version
 
-**1. Bump the version** in `src/eWatson/eWatson.csproj`:
+**1. Bump the version** in `Directory.Build.props`, one for all packages:
 
 ```xml
-<Version>1.2.0</Version>
+<Version>2.0.0</Version>
 ```
 
 **2. Commit and tag:**
 
 ```bash
-git add src/eWatson/eWatson.csproj
-git commit -m "chore: Bump version to 1.2.0"
-git tag v1.2.0
-git push && git push origin v1.2.0
+git add Directory.Build.props
+git commit -m "chore: Bump version to 2.0.0"
+git tag v2.0.0
+git push && git push origin v2.0.0
 ```
 
-**3. Build the package:**
+**3. Build the packages:**
 
 ```powershell
-.\build-package.ps1 -Version 1.2.0
+.\build-package.ps1
 ```
 
-This outputs `./nupkgs/eWatson.1.2.0.nupkg` and `./nupkgs/eWatson.1.2.0.snupkg` (symbols).
+This puts a `.nupkg` and a `.snupkg` (symbols) of every package into `./nupkgs`.
 
 **4. Publish to a NuGet feed:**
 
 ```bash
-dotnet nuget push ./nupkgs/eWatson.1.2.0.nupkg --source <feed-name>
+dotnet nuget push "./nupkgs/*.nupkg" --source <feed-name>
 ```
 
 ## Documentation

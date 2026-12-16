@@ -1,8 +1,7 @@
-using eWatson.Abstractions.Results;
+using eWatson.Primitives.Results;
 using eWatson.Mediator.Abstractions;
 using eWatson.Mediator.Internal;
 using eWatson.Mediator.Resources;
-using eWatson.Primitives.Results;
 using Microsoft.Extensions.Logging;
 
 namespace eWatson.Mediator.Pipeline;

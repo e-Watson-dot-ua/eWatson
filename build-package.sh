@@ -10,13 +10,11 @@ CLEAN=true
 SKIP_BUILD=false
 INCLUDE_SYMBOLS=true
 OUTPUT_DIR="./nupkgs"
-PROJECT_PATH="src/eWatson/eWatson.csproj"
 
 # Colors
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'
 RED='\033[0;31m'
-YELLOW='\033[1;33m'
 GRAY='\033[0;90m'
 NC='\033[0m' # No Color
 
@@ -52,7 +50,7 @@ EXAMPLES:
     $0
         Build and pack all projects with Release configuration
 
-    $0 -v 1.0.1-preview
+    $0 -v 2.0.0-preview.2
         Build and pack with a specific version
 
     $0 -c Debug
@@ -97,8 +95,6 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# No project mapping needed - only packing eWatson
-
 # Ensure output directory exists
 if [ ! -d "$OUTPUT_DIR" ]; then
     mkdir -p "$OUTPUT_DIR"
@@ -130,11 +126,11 @@ if [ "$SKIP_BUILD" = false ]; then
     write_success "Build completed"
 fi
 
-# Pack eWatson project
-write_step "Creating NuGet package"
+# Pack all library projects (test projects are not packable)
+write_step "Creating NuGet packages"
 
 PACK_ARGS=(
-    pack
+    pack eWatson.slnx
     --configuration "$CONFIGURATION"
     --output "$OUTPUT_DIR"
 )
@@ -151,15 +147,9 @@ if [ -n "$VERSION" ]; then
     PACK_ARGS+=("-p:Version=$VERSION")
 fi
 
-echo -e "${YELLOW}Packing eWatson...${NC}"
-dotnet pack "$PROJECT_PATH" "${PACK_ARGS[@]}"
+dotnet "${PACK_ARGS[@]}"
 
-if [ $? -ne 0 ]; then
-    write_error "Failed to pack eWatson"
-    exit 1
-fi
-
-write_success "Package created successfully"
+write_success "Packages created successfully"
 
 # Display created packages
 write_step "Created packages"

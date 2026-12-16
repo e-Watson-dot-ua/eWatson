@@ -16,6 +16,9 @@ internal static class ResultMessages
     public static string FailureResultMustHaveError()
         => Rm.GetString("FailureResultMustHaveError", CultureInfo.InvariantCulture)!;
 
+    public static string SuccessResultMustHaveValue()
+        => Rm.GetString("SuccessResultMustHaveValue", CultureInfo.InvariantCulture)!;
+
     public static string CannotAccessValueOfFailedResult(string error)
         => string.Format(CultureInfo.InvariantCulture,
             Rm.GetString("CannotAccessValueOfFailedResult", CultureInfo.InvariantCulture)!, error);

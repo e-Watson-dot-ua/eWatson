@@ -1,4 +1,4 @@
-﻿using eWatson.Abstractions.Results;
+﻿using eWatson.Primitives.Results;
 using eWatson.Mediator.Abstractions;
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;

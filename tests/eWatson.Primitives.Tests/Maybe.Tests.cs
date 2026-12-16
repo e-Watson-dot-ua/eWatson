@@ -1,5 +1,5 @@
 using eWatson.Primitives.Maybes;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Primitives.Tests;
 
@@ -10,9 +10,9 @@ public sealed class MaybeTests
     {
         var maybe = Maybe.Some("hello");
 
-        maybe.HasValue.Should().BeTrue();
-        maybe.HasNoValue.Should().BeFalse();
-        maybe.Value.Should().Be("hello");
+        maybe.HasValue.ShouldBeTrue();
+        maybe.HasNoValue.ShouldBeFalse();
+        maybe.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -20,8 +20,8 @@ public sealed class MaybeTests
     {
         var maybe = Maybe.None<string>();
 
-        maybe.HasNoValue.Should().BeTrue();
-        maybe.HasValue.Should().BeFalse();
+        maybe.HasNoValue.ShouldBeTrue();
+        maybe.HasValue.ShouldBeFalse();
     }
 
     [Fact]
@@ -31,15 +31,15 @@ public sealed class MaybeTests
 
         var act = () => maybe.Value;
 
-        act.Should().Throw<InvalidOperationException>();
+        act.ShouldThrow<InvalidOperationException>();
     }
 
     [Fact]
     public void Some_Null_Throws()
     {
-        var act = () => Maybe.Some<string>(null!);
+        Action act = () => Maybe.Some<string>(null!);
 
-        act.Should().Throw<ArgumentNullException>();
+        act.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
@@ -47,8 +47,8 @@ public sealed class MaybeTests
     {
         Maybe<int> maybe = 42;
 
-        maybe.HasValue.Should().BeTrue();
-        maybe.Value.Should().Be(42);
+        maybe.HasValue.ShouldBeTrue();
+        maybe.Value.ShouldBe(42);
     }
 
     [Fact]
@@ -57,8 +57,8 @@ public sealed class MaybeTests
         var a = Maybe.Some(5);
         var b = Maybe.Some(5);
 
-        a.Should().Be(b);
-        (a == b).Should().BeTrue();
+        a.ShouldBe(b);
+        (a == b).ShouldBeTrue();
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public sealed class MaybeTests
         var a = Maybe.None<int>();
         var b = Maybe.None<int>();
 
-        a.Should().Be(b);
+        a.ShouldBe(b);
     }
 
     [Fact]
@@ -76,22 +76,22 @@ public sealed class MaybeTests
         var some = Maybe.Some(1);
         var none = Maybe.None<int>();
 
-        some.Should().NotBe(none);
-        (some != none).Should().BeTrue();
+        some.ShouldNotBe(none);
+        (some != none).ShouldBeTrue();
     }
 
     [Fact]
     public void ToString_Some_ReturnsValueString()
     {
         var maybe = Maybe.Some(42);
-        maybe.ToString().Should().Be("42");
+        maybe.ToString().ShouldBe("42");
     }
 
     [Fact]
     public void ToString_None_ReturnsNone()
     {
         var maybe = Maybe.None<int>();
-        maybe.ToString().Should().Be("None");
+        maybe.ToString().ShouldBe("None");
     }
 
     [Fact]
@@ -100,12 +100,12 @@ public sealed class MaybeTests
         var a = Maybe.Some("test");
         var b = Maybe.Some("test");
 
-        a.GetHashCode().Should().Be(b.GetHashCode());
+        a.GetHashCode().ShouldBe(b.GetHashCode());
     }
 
     [Fact]
     public void GetHashCode_None_ReturnsZero()
     {
-        Maybe.None<string>().GetHashCode().Should().Be(0);
+        Maybe.None<string>().GetHashCode().ShouldBe(0);
     }
 }

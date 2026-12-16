@@ -48,6 +48,10 @@
     <value>Failure result must have an error message.</value>
     <comment>Exception message when trying to create a failure result without an error.</comment>
   </data>
+  <data name="SuccessResultMustHaveValue" xml:space="preserve">
+    <value>Success result must have a value.</value>
+    <comment>Exception message when trying to create a success result from null.</comment>
+  </data>
   <data name="CannotAccessValueOfFailedResult" xml:space="preserve">
     <value>Cannot access the value of a failed result. Error: {0}</value>
     <comment>Exception message when trying to access Value property on a failed result.</comment>

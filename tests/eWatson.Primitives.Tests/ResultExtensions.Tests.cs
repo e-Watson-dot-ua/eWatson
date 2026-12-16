@@ -1,6 +1,6 @@
 using eWatson.Primitives.Maybes;
 using eWatson.Primitives.Results;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Primitives.Tests;
 
@@ -15,7 +15,7 @@ public sealed class ResultExtensionsTests
             v => v * 2,
             _ => -1);
 
-        output.Should().Be(20);
+        output.ShouldBe(20);
     }
 
     [Fact]
@@ -27,7 +27,7 @@ public sealed class ResultExtensionsTests
             v => v * 2,
             err => -1);
 
-        output.Should().Be(-1);
+        output.ShouldBe(-1);
     }
 
     [Fact]
@@ -37,8 +37,8 @@ public sealed class ResultExtensionsTests
 
         var mapped = result.Map(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.IsSuccess.Should().BeTrue();
-        mapped.Value.Should().Be("5");
+        mapped.IsSuccess.ShouldBeTrue();
+        mapped.Value.ShouldBe("5");
     }
 
     [Fact]
@@ -48,8 +48,8 @@ public sealed class ResultExtensionsTests
 
         var mapped = result.Map(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.IsFailure.Should().BeTrue();
-        mapped.ErrorMessage.Should().Be("fail");
+        mapped.IsFailure.ShouldBeTrue();
+        mapped.ErrorMessage.ShouldBe("fail");
     }
 
     [Fact]
@@ -64,8 +64,8 @@ public sealed class ResultExtensionsTests
 
         var mapped = result.Map(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.IsFailure.Should().BeTrue();
-        mapped.Errors.Should().BeEquivalentTo(errors);
+        mapped.IsFailure.ShouldBeTrue();
+        mapped.Errors.ShouldBe(errors);
     }
 
     [Fact]
@@ -75,8 +75,8 @@ public sealed class ResultExtensionsTests
 
         var bound = result.Bind(v => Result.Success(v + 5));
 
-        bound.IsSuccess.Should().BeTrue();
-        bound.Value.Should().Be(15);
+        bound.IsSuccess.ShouldBeTrue();
+        bound.Value.ShouldBe(15);
     }
 
     [Fact]
@@ -86,7 +86,7 @@ public sealed class ResultExtensionsTests
 
         var bound = result.Bind(v => Result.Success(v + 5));
 
-        bound.IsFailure.Should().BeTrue();
+        bound.IsFailure.ShouldBeTrue();
     }
 
     [Fact]
@@ -101,8 +101,8 @@ public sealed class ResultExtensionsTests
 
         var bound = result.Bind(v => Result.Success(v + 5));
 
-        bound.IsFailure.Should().BeTrue();
-        bound.Errors.Should().BeEquivalentTo(errors);
+        bound.IsFailure.ShouldBeTrue();
+        bound.Errors.ShouldBe(errors);
     }
 
     [Fact]
@@ -113,8 +113,8 @@ public sealed class ResultExtensionsTests
 
         var returned = result.Tap(_ => tapped = true);
 
-        tapped.Should().BeTrue();
-        returned.Should().BeSameAs(result);
+        tapped.ShouldBeTrue();
+        returned.ShouldBeSameAs(result);
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public sealed class ResultExtensionsTests
 
         result.TapError(e => errorMsg = e);
 
-        errorMsg.Should().Be("bad");
+        errorMsg.ShouldBe("bad");
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public sealed class ResultExtensionsTests
 
         var ensured = result.Ensure(v => v > 0, "must be positive");
 
-        ensured.IsSuccess.Should().BeTrue();
+        ensured.IsSuccess.ShouldBeTrue();
     }
 
     [Fact]
@@ -145,8 +145,8 @@ public sealed class ResultExtensionsTests
 
         var ensured = result.Ensure(v => v > 0, "must be positive");
 
-        ensured.IsFailure.Should().BeTrue();
-        ensured.ErrorMessage.Should().Be("must be positive");
+        ensured.IsFailure.ShouldBeTrue();
+        ensured.ErrorMessage.ShouldBe("must be positive");
     }
 
     [Fact]
@@ -156,8 +156,8 @@ public sealed class ResultExtensionsTests
 
         var maybe = result.ToMaybe();
 
-        maybe.HasValue.Should().BeTrue();
-        maybe.Value.Should().Be("hello");
+        maybe.HasValue.ShouldBeTrue();
+        maybe.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -167,7 +167,7 @@ public sealed class ResultExtensionsTests
 
         var maybe = result.ToMaybe();
 
-        maybe.HasNoValue.Should().BeTrue();
+        maybe.HasNoValue.ShouldBeTrue();
     }
 
     [Fact]
@@ -182,8 +182,8 @@ public sealed class ResultExtensionsTests
 
         var combined = results.Combine();
 
-        combined.IsSuccess.Should().BeTrue();
-        combined.Value.Should().BeEquivalentTo([1, 2, 3]);
+        combined.IsSuccess.ShouldBeTrue();
+        combined.Value.ShouldBe([1, 2, 3]);
     }
 
     [Fact]
@@ -198,7 +198,43 @@ public sealed class ResultExtensionsTests
 
         var combined = results.Combine();
 
-        combined.IsFailure.Should().BeTrue();
+        combined.IsFailure.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Combine_SeveralFailures_KeepsAllErrorsInOrder()
+    {
+        var name = ResultError.Validation("name is empty", "Name");
+        var email = ResultError.Validation("email is wrong", "Email");
+        var phone = ResultError.Validation("phone is wrong", "Phone");
+        var results = new[]
+        {
+            Result.Failure<int>(name),
+            Result.Success(2),
+            Result.Failure<int>([email, phone])
+        };
+
+        var combined = results.Combine();
+
+        combined.Errors.ShouldBe([name, email, phone]);
+        combined.ErrorMessage.ShouldBe("name is empty; email is wrong; phone is wrong");
+    }
+
+    [Fact]
+    public void Combine_AllSuccess_ReturnsReadyList()
+    {
+        var combined = new[] { Result.Success(1), Result.Success(2) }.Combine();
+
+        combined.Value.ShouldBeAssignableTo<IReadOnlyList<int>>();
+    }
+
+    [Fact]
+    public void Combine_NoResults_ReturnsEmptySuccess()
+    {
+        var combined = Array.Empty<Result<int>>().Combine();
+
+        combined.IsSuccess.ShouldBeTrue();
+        combined.Value.ShouldBeEmpty();
     }
 
     [Fact]
@@ -208,8 +244,8 @@ public sealed class ResultExtensionsTests
 
         var result = value.ToResult("not found");
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("hello");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("hello");
     }
 
     [Fact]
@@ -219,8 +255,8 @@ public sealed class ResultExtensionsTests
 
         var result = value.ToResult("not found");
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorMessage.Should().Be("not found");
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorMessage.ShouldBe("not found");
     }
 
     [Fact]
@@ -236,8 +272,8 @@ public sealed class ResultExtensionsTests
         var mapped = await resultTask.MapAsync(
             v => v.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        mapped.IsFailure.Should().BeTrue();
-        mapped.Errors.Should().BeEquivalentTo(errors);
+        mapped.IsFailure.ShouldBeTrue();
+        mapped.Errors.ShouldBe(errors);
     }
 
     [Fact]
@@ -252,7 +288,7 @@ public sealed class ResultExtensionsTests
 
         var bound = await resultTask.BindAsync(v => Task.FromResult(Result.Success(v + 1)));
 
-        bound.IsFailure.Should().BeTrue();
-        bound.Errors.Should().BeEquivalentTo(errors);
+        bound.IsFailure.ShouldBeTrue();
+        bound.Errors.ShouldBe(errors);
     }
 }

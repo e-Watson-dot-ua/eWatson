@@ -1,4 +1,5 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
+using eWatson.Primitives.ValueObjects;
 
 namespace eWatson.ValueObjects.Primitives;
 
@@ -24,7 +25,7 @@ public sealed class Percentage : ValueObject
     /// Initializes a new instance of the <see cref="Percentage"/> class.
     /// </summary>
     /// <param name="value">The percentage value (0-100).</param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the value is not between 0 and 100 (inclusive).
     /// </exception>
     public Percentage(decimal value)
@@ -38,7 +39,7 @@ public sealed class Percentage : ValueObject
     /// </summary>
     /// <param name="fraction">The decimal fraction (0-1).</param>
     /// <returns>A Percentage instance.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the fraction is not between 0 and 1 (inclusive).
     /// </exception>
     public static Percentage FromFraction(decimal fraction)
@@ -66,7 +67,7 @@ public sealed class Percentage : ValueObject
     /// <param name="left">The first percentage.</param>
     /// <param name="right">The second percentage.</param>
     /// <returns>A new Percentage with the sum of the values.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the sum exceeds 100.
     /// </exception>
     public static Percentage operator +(Percentage left, Percentage right)
@@ -80,7 +81,7 @@ public sealed class Percentage : ValueObject
     /// <param name="left">The percentage to subtract from.</param>
     /// <param name="right">The percentage to subtract.</param>
     /// <returns>A new Percentage with the difference of the values.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the difference is less than 0.
     /// </exception>
     public static Percentage operator -(Percentage left, Percentage right)

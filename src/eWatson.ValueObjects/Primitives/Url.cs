@@ -1,4 +1,5 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
+using eWatson.Primitives.ValueObjects;
 using eWatson.ValueObjects.Resources;
 
 namespace eWatson.ValueObjects.Primitives;
@@ -16,6 +17,10 @@ public sealed class Url : ValueObject
     /// <summary>
     /// Gets the URL value as a string.
     /// </summary>
+    /// <remarks>
+    /// Absolute URL: normalized and escaped, as sent in a request
+    /// (a space becomes <c>%20</c>). Relative URL: as given.
+    /// </remarks>
     public string Value { get; }
 
     /// <summary>
@@ -46,7 +51,7 @@ public sealed class Url : ValueObject
     /// The kind of URI (Absolute, Relative, or RelativeOrAbsolute).
     /// Default is Absolute.
     /// </param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the URL is null, empty, or not in a valid format.
     /// </exception>
     public Url(string value, UriKind uriKind = UriKind.Absolute)
@@ -57,7 +62,7 @@ public sealed class Url : ValueObject
             ValueObjectMessages.UrlInvalidFormat(value));
 
         Uri = uri!;
-        Value = Uri.ToString();
+        Value = TextOf(Uri);
     }
 
     /// <summary>
@@ -65,13 +70,13 @@ public sealed class Url : ValueObject
     /// </summary>
     /// <param name="uri">The Uri instance.</param>
     /// <returns>A new Url value object.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the uri is null.
     /// </exception>
     public static Url FromUri(Uri uri)
     {
         Guard.Against.Null(uri);
-        return new Url(uri.ToString());
+        return new Url(TextOf(uri));
     }
 
     /// <summary>
@@ -98,4 +103,9 @@ public sealed class Url : ValueObject
     /// </summary>
     /// <param name="url">The URL to convert.</param>
     public static implicit operator Uri(Url url) => url.Uri;
+
+    // Not Uri.ToString(): it unescapes, "%20" becomes a space.
+    // AbsoluteUri throws for a relative Uri.
+    private static string TextOf(Uri uri)
+        => uri.IsAbsoluteUri ? uri.AbsoluteUri : uri.OriginalString;
 }

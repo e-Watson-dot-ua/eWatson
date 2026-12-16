@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-<ItemGroup>
-    <ProjectReference Include="..\eWatson.Abstractions\eWatson.Abstractions.csproj" />
-  </ItemGroup>
+  <PropertyGroup>
+    <Description>Base building blocks without dependencies: Result, Maybe, Entity, AggregateRoot, ValueObject, domain events, guard clauses, pagination.</Description>
+  </PropertyGroup>
 
 </Project>

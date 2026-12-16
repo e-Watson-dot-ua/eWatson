@@ -24,7 +24,7 @@ public sealed class PipelineBehaviorTests
 
         var result = await mediator.SendAsync(new FakeCommand("valid"));
 
-        result.IsSuccess.Should().BeTrue();
+        result.IsSuccess.ShouldBeTrue();
     }
 
     [Fact]
@@ -39,8 +39,8 @@ public sealed class PipelineBehaviorTests
 
         var result = await mediator.SendAsync(new FakeCommand(""));
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorMessage.Should().Contain("Value must not be empty");
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorMessage.ShouldNotBeNull().ShouldContain("Value must not be empty", Case.Sensitive);
     }
 
     // -----------------------------------------------------------------------
@@ -59,8 +59,8 @@ public sealed class PipelineBehaviorTests
 
         var result = await mediator.SendAsync(new FakeThrowingCommand());
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorMessage.Should().NotBeNullOrEmpty();
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorMessage.ShouldNotBeNullOrEmpty();
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public sealed class PipelineBehaviorTests
 
         var act = async () => await mediator.SendAsync(new FakeCancelCommand());
 
-        await act.Should().ThrowAsync<OperationCanceledException>();
+        await act.ShouldThrowAsync<OperationCanceledException>();
     }
 
     // -----------------------------------------------------------------------
@@ -95,8 +95,8 @@ public sealed class PipelineBehaviorTests
 
         var result = await mediator.SendAsync(new FakeQuery("smoke"));
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("result:smoke");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("result:smoke");
     }
 
     [Fact]
@@ -111,8 +111,8 @@ public sealed class PipelineBehaviorTests
 
         var result = await mediator.SendAsync(new FakeFailingCommand());
 
-        result.IsFailure.Should().BeTrue();
-        result.ErrorMessage.Should().Be("forced failure");
+        result.IsFailure.ShouldBeTrue();
+        result.ErrorMessage.ShouldBe("forced failure");
     }
 
     // -----------------------------------------------------------------------
@@ -134,7 +134,7 @@ public sealed class PipelineBehaviorTests
 
         await mediator.SendAsync(new FakeCommand("order"));
 
-        log.Should().Equal("custom:before", "custom:after");
+        log.ShouldBe(["custom:before", "custom:after"]);
     }
 }
 

@@ -1,6 +1,6 @@
-using eWatson.Guards.Exceptions;
+using eWatson.Primitives.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,7 +11,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(50m);
 
-        pct.Value.Should().Be(50m);
+        pct.Value.ShouldBe(50m);
     }
 
     [Fact]
@@ -19,7 +19,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(0m);
 
-        pct.Value.Should().Be(0m);
+        pct.Value.ShouldBe(0m);
     }
 
     [Fact]
@@ -27,7 +27,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(100m);
 
-        pct.Value.Should().Be(100m);
+        pct.Value.ShouldBe(100m);
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public sealed class PercentageTests
     {
         var act = () => new Percentage(-1m);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public sealed class PercentageTests
     {
         var act = () => new Percentage(101m);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public sealed class PercentageTests
     {
         var pct = Percentage.FromFraction(0.25m);
 
-        pct.Value.Should().Be(25m);
+        pct.Value.ShouldBe(25m);
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class PercentageTests
     {
         var act = () => Percentage.FromFraction(1.5m);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(25m);
 
-        pct.ToFraction().Should().Be(0.25m);
+        pct.ToFraction().ShouldBe(0.25m);
     }
 
     [Fact]
@@ -75,7 +75,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(10m);
 
-        pct.Of(200m).Should().Be(20m);
+        pct.Of(200m).ShouldBe(20m);
     }
 
     [Fact]
@@ -86,7 +86,7 @@ public sealed class PercentageTests
 
         var result = a + b;
 
-        result.Value.Should().Be(70m);
+        result.Value.ShouldBe(70m);
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public sealed class PercentageTests
 
         var act = () => a + b;
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -108,7 +108,7 @@ public sealed class PercentageTests
 
         var result = a - b;
 
-        result.Value.Should().Be(40m);
+        result.Value.ShouldBe(40m);
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public sealed class PercentageTests
 
         var act = () => a - b;
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -128,7 +128,7 @@ public sealed class PercentageTests
         var a = new Percentage(50m);
         var b = new Percentage(50m);
 
-        a.Should().Be(b);
+        a.ShouldBe(b);
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public sealed class PercentageTests
         var a = new Percentage(50m);
         var b = new Percentage(60m);
 
-        a.Should().NotBe(b);
+        a.ShouldNotBe(b);
     }
 
     [Fact]
@@ -146,7 +146,7 @@ public sealed class PercentageTests
         var pct = new Percentage(75m);
         decimal value = pct;
 
-        value.Should().Be(75m);
+        value.ShouldBe(75m);
     }
 
     [Fact]
@@ -154,7 +154,7 @@ public sealed class PercentageTests
     {
         var pct = new Percentage(42.5m);
 
-        pct.ToString().Should().EndWith("%");
-        pct.ToString().Should().Contain("42");
+        pct.ToString().ShouldEndWith("%");
+        pct.ToString().ShouldContain("42", Case.Sensitive);
     }
 }

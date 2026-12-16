@@ -18,15 +18,16 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;NU1900</NoWarn>
 
-    <!-- Package defaults -->
+    <!-- Package defaults. One version for all packages. -->
+    <Version>2.0.0-preview.1</Version>
     <Authors>eWatson</Authors>
     <Company>eWatson</Company>
-    <Copyright>Copyright © eWatson $([System.DateTime]::UtcNow.Year)</Copyright>
+    <Copyright>Copyright (c) 2026 Eduard Skripchenko</Copyright>
     <RepositoryUrl>https://github.com/e-Watson-dot-ua/eWatson</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/e-Watson-dot-ua/eWatson</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>ddd;cqrs;domain-events;result;value-objects;guards;specification;clean-architecture</PackageTags>
+    <PackageTags>ddd;cqrs;domain-events;result;value-objects;guards;clean-architecture</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 

@@ -1,7 +1,7 @@
 using eWatson.Mediator.Abstractions;
 using eWatson.Mediator.Persistence.Pipeline;
 using eWatson.Mediator.Tests.Fakes;
-using eWatson.Persistence.Abstractions.UnitOfWork;
+using eWatson.Mediator.Persistence;
 using eWatson.Primitives.Results;
 
 namespace eWatson.Mediator.Tests;
@@ -18,7 +18,7 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeCommand("test"), next);
 
-        result.IsSuccess.Should().BeTrue();
+        result.IsSuccess.ShouldBeTrue();
         await _unitOfWork.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.Received(1).CommitTransactionAsync(Arg.Any<CancellationToken>());
@@ -33,7 +33,7 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeCommand("test"), next);
 
-        result.IsFailure.Should().BeTrue();
+        result.IsFailure.ShouldBeTrue();
         await _unitOfWork.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
@@ -47,10 +47,57 @@ public sealed class UnitOfWorkBehaviorTests
 
         var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next);
 
-        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("boom");
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldBe("boom");
         await _unitOfWork.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task SaveThrows_RollsBackAndRethrows()
+    {
+        _unitOfWork.SaveChangesAsync(Arg.Any<CancellationToken>())
+            .Returns(Task.FromException<int>(new InvalidOperationException("save")));
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = _ => Task.FromResult(Result.Success());
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next);
+
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldBe("save");
+        await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
+        await _unitOfWork.DidNotReceive().CommitTransactionAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task CommitThrows_RollsBackAndRethrows()
+    {
+        _unitOfWork.CommitTransactionAsync(Arg.Any<CancellationToken>())
+            .Returns(Task.FromException(new InvalidOperationException("commit")));
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = _ => Task.FromResult(Result.Success());
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next);
+
+        (await act.ShouldThrowAsync<InvalidOperationException>()).Message.ShouldBe("commit");
+        await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RequestCancelled_RollsBackWithTokenThatIsNotCancelled()
+    {
+        using var cts = new CancellationTokenSource();
+        var behavior = new UnitOfWorkBehavior<FakeCommand, Result>(_unitOfWork);
+        RequestContinuation<Result> next = ct =>
+        {
+            cts.Cancel();
+            ct.ThrowIfCancellationRequested();
+            return Task.FromResult(Result.Success());
+        };
+
+        var act = async () => await behavior.HandleAsync(new FakeCommand("test"), next, cts.Token);
+
+        await act.ShouldThrowAsync<OperationCanceledException>();
+        await _unitOfWork.Received(1).RollbackTransactionAsync(CancellationToken.None);
     }
 
     [Fact]
@@ -61,7 +108,7 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeCommand("test"), next);
 
-        result.Should().Be("passthrough");
+        result.ShouldBe("passthrough");
         await _unitOfWork.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
     }
 
@@ -73,8 +120,8 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeQuery("term"), next);
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be("data");
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe("data");
         await _unitOfWork.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
     }
 
@@ -86,8 +133,8 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeValueCommand(21), next);
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().Be(42);
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldBe(42);
         await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.Received(1).CommitTransactionAsync(Arg.Any<CancellationToken>());
     }
@@ -100,7 +147,7 @@ public sealed class UnitOfWorkBehaviorTests
 
         var result = await behavior.HandleAsync(new FakeValueCommand(21), next);
 
-        result.IsFailure.Should().BeTrue();
+        result.IsFailure.ShouldBeTrue();
         await _unitOfWork.Received(1).RollbackTransactionAsync(Arg.Any<CancellationToken>());
         await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
     }

@@ -1,8 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <Description>Ready-made value objects: Money, EmailAddress, PhoneNumber, Url, Percentage, PostalCode, DateRange.</Description>
+  </PropertyGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\eWatson.Abstractions\eWatson.Abstractions.csproj" />
-    <ProjectReference Include="..\eWatson.Guards\eWatson.Guards.csproj" />
+    <ProjectReference Include="..\eWatson.Primitives\eWatson.Primitives.csproj" />
   </ItemGroup>
 
 </Project>

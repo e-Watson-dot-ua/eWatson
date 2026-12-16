@@ -1,6 +1,6 @@
 using eWatson.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,9 +11,9 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("2025551234");
 
-        phone.Value.Should().Be("2025551234");
-        phone.IsInternational.Should().BeFalse();
-        phone.CountryCode.Should().BeNull();
+        phone.Value.ShouldBe("2025551234");
+        phone.IsInternational.ShouldBeFalse();
+        phone.CountryCode.ShouldBeNull();
     }
 
     [Fact]
@@ -21,8 +21,8 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("+12025551234");
 
-        phone.Value.Should().Be("12025551234");
-        phone.IsInternational.Should().BeTrue();
+        phone.Value.ShouldBe("12025551234");
+        phone.IsInternational.ShouldBeTrue();
     }
 
     [Fact]
@@ -30,8 +30,8 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("+1 (202) 555-1234");
 
-        phone.Value.Should().Be("12025551234");
-        phone.IsInternational.Should().BeTrue();
+        phone.Value.ShouldBe("12025551234");
+        phone.IsInternational.ShouldBeTrue();
     }
 
     [Theory]
@@ -40,7 +40,7 @@ public sealed class PhoneNumberTests
     [InlineData("(202)\u00A0555\u20131234")] // no-break space, en dash: pasted from a document
     public void Separators_AreRemoved(string input)
     {
-        new PhoneNumber(input).Value.Should().Be("2025551234");
+        new PhoneNumber(input).Value.ShouldBe("2025551234");
     }
 
     [Theory]
@@ -53,7 +53,7 @@ public sealed class PhoneNumberTests
     {
         var act = () => new PhoneNumber(input);
 
-        act.Should().Throw<GuardException>().WithMessage("*can only contain*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("can only contain", Case.Sensitive);
     }
 
     [Fact]
@@ -62,8 +62,8 @@ public sealed class PhoneNumberTests
         // 7 digits is the minimum
         var phone = new PhoneNumber("+1234567");
 
-        phone.Value.Should().Be("1234567");
-        phone.IsInternational.Should().BeTrue();
+        phone.Value.ShouldBe("1234567");
+        phone.IsInternational.ShouldBeTrue();
     }
 
     [Fact]
@@ -71,7 +71,7 @@ public sealed class PhoneNumberTests
     {
         var act = () => new PhoneNumber("123456");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public sealed class PhoneNumberTests
     {
         var act = () => new PhoneNumber("1234567890123456"); // 16 digits
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -87,7 +87,7 @@ public sealed class PhoneNumberTests
     {
         var act = () => new PhoneNumber(null!);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public sealed class PhoneNumberTests
     {
         var act = () => new PhoneNumber("");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("+12025551234");
 
-        phone.Format("E164").Should().Be("+12025551234");
+        phone.Format("E164").ShouldBe("+12025551234");
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("2025551234");
 
-        phone.Format("E164").Should().Be("2025551234");
+        phone.Format("E164").ShouldBe("2025551234");
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public sealed class PhoneNumberTests
     {
         var phone = new PhoneNumber("2025551234");
 
-        phone.Format("National").Should().Be("202-555-1234");
+        phone.Format("National").ShouldBe("202-555-1234");
     }
 
     [Fact]
@@ -128,7 +128,7 @@ public sealed class PhoneNumberTests
         var local = new PhoneNumber("2025551234");
         var international = new PhoneNumber("+2025551234");
 
-        local.Should().NotBe(international);
+        local.ShouldNotBe(international);
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public sealed class PhoneNumberTests
         var a = new PhoneNumber("+1 202 555 1234");
         var b = new PhoneNumber("+12025551234");
 
-        a.Should().Be(b);
+        a.ShouldBe(b);
     }
 
     [Fact]
@@ -146,6 +146,6 @@ public sealed class PhoneNumberTests
         var phone = new PhoneNumber("2025551234");
         string value = phone;
 
-        value.Should().Be("2025551234");
+        value.ShouldBe("2025551234");
     }
 }

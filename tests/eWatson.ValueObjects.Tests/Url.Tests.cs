@@ -1,6 +1,6 @@
 using eWatson.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,9 +11,9 @@ public sealed class UrlTests
     {
         var url = new Url("https://example.com/orders?id=42");
 
-        url.Scheme.Should().Be("https");
-        url.Host.Should().Be("example.com");
-        url.Path.Should().Be("/orders");
+        url.Scheme.ShouldBe("https");
+        url.Host.ShouldBe("example.com");
+        url.Path.ShouldBe("/orders");
     }
 
     [Fact]
@@ -21,7 +21,7 @@ public sealed class UrlTests
     {
         var act = () => new Url("not a url");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -29,8 +29,8 @@ public sealed class UrlTests
     {
         var url = new Url("/orders/42", UriKind.Relative);
 
-        url.Value.Should().Be("/orders/42");
-        url.Uri.IsAbsoluteUri.Should().BeFalse();
+        url.Value.ShouldBe("/orders/42");
+        url.Uri.IsAbsoluteUri.ShouldBeFalse();
     }
 
     [Fact]
@@ -40,8 +40,8 @@ public sealed class UrlTests
 
         var url = Url.FromUri(uri);
 
-        url.Value.Should().Be("https://example.com/catalog");
-        url.Uri.Should().Be(uri);
+        url.Value.ShouldBe("https://example.com/catalog");
+        url.Uri.ShouldBe(uri);
     }
 
     [Theory]
@@ -50,20 +50,20 @@ public sealed class UrlTests
     [InlineData("https://example.com/%D0%BD%D0%B0")]
     public void Value_KeepsEscapedCharacters(string address)
     {
-        new Url(address).Value.Should().Be(address);
-        Url.FromUri(new Uri(address)).Value.Should().Be(address);
+        new Url(address).Value.ShouldBe(address);
+        Url.FromUri(new Uri(address)).Value.ShouldBe(address);
     }
 
     [Fact]
     public void Value_RelativeUrl_KeepsEscapedCharacters()
     {
-        new Url("my%20file", UriKind.Relative).Value.Should().Be("my%20file");
+        new Url("my%20file", UriKind.Relative).Value.ShouldBe("my%20file");
     }
 
     [Fact]
     public void Equals_SpaceAndEscapedSpace_AreSameUrl()
     {
-        new Url("https://example.com/my file").Should().Be(new Url("https://example.com/my%20file"));
+        new Url("https://example.com/my file").ShouldBe(new Url("https://example.com/my%20file"));
     }
 
     [Fact]
@@ -71,7 +71,7 @@ public sealed class UrlTests
     {
         var act = () => Url.FromUri(null!);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -82,7 +82,7 @@ public sealed class UrlTests
         string value = url;
         Uri uri = url;
 
-        value.Should().Be("https://example.com/");
-        uri.Should().Be(new Uri("https://example.com"));
+        value.ShouldBe("https://example.com/");
+        uri.ShouldBe(new Uri("https://example.com"));
     }
 }

@@ -1,6 +1,6 @@
 using eWatson.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,8 +11,8 @@ public sealed class MoneyTests
     {
         var money = new Money(100.50m, "USD");
 
-        money.Amount.Should().Be(100.50m);
-        money.Currency.Should().Be("USD");
+        money.Amount.ShouldBe(100.50m);
+        money.Currency.ShouldBe("USD");
     }
 
     [Fact]
@@ -20,7 +20,7 @@ public sealed class MoneyTests
     {
         var money = new Money(10m, "usd");
 
-        money.Currency.Should().Be("USD");
+        money.Currency.ShouldBe("USD");
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public sealed class MoneyTests
     {
         var act = () => new Money(10m, null!);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public sealed class MoneyTests
     {
         var act = () => new Money(10m, "US");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class MoneyTests
     {
         var act = () => new Money(10m, "U1D");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -52,8 +52,8 @@ public sealed class MoneyTests
     {
         var money = Money.Zero("EUR");
 
-        money.Amount.Should().Be(0m);
-        money.Currency.Should().Be("EUR");
+        money.Amount.ShouldBe(0m);
+        money.Currency.ShouldBe("EUR");
     }
 
     [Fact]
@@ -64,8 +64,8 @@ public sealed class MoneyTests
 
         var result = a + b;
 
-        result.Amount.Should().Be(30m);
-        result.Currency.Should().Be("USD");
+        result.Amount.ShouldBe(30m);
+        result.Currency.ShouldBe("USD");
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public sealed class MoneyTests
 
         var act = () => a + b;
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -87,7 +87,7 @@ public sealed class MoneyTests
 
         var result = a - b;
 
-        result.Amount.Should().Be(20m);
+        result.Amount.ShouldBe(20m);
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public sealed class MoneyTests
 
         var result = money * 3m;
 
-        result.Amount.Should().Be(30m);
+        result.Amount.ShouldBe(30m);
     }
 
     [Fact]
@@ -107,7 +107,7 @@ public sealed class MoneyTests
 
         var result = money / 3m;
 
-        result.Amount.Should().Be(10m);
+        result.Amount.ShouldBe(10m);
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public sealed class MoneyTests
 
         var act = () => money / 0m;
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -126,7 +126,7 @@ public sealed class MoneyTests
         var a = new Money(10m, "USD");
         var b = new Money(10m, "USD");
 
-        a.Should().Be(b);
+        a.ShouldBe(b);
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public sealed class MoneyTests
         var a = new Money(10m, "USD");
         var b = new Money(20m, "USD");
 
-        a.Should().NotBe(b);
+        a.ShouldNotBe(b);
     }
 
     [Fact]
@@ -144,7 +144,7 @@ public sealed class MoneyTests
         var a = new Money(10m, "USD");
         var b = new Money(10m, "EUR");
 
-        a.Should().NotBe(b);
+        a.ShouldNotBe(b);
     }
 
     [Fact]
@@ -152,6 +152,6 @@ public sealed class MoneyTests
     {
         var money = new Money(10.50m, "GBP");
 
-        money.ToString().Should().Be("10.50 GBP");
+        money.ToString().ShouldBe("10.50 GBP");
     }
 }

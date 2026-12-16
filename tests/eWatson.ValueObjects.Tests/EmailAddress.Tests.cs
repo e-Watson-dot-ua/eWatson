@@ -1,6 +1,6 @@
 using eWatson.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,7 +11,7 @@ public sealed class EmailAddressTests
     {
         var email = new EmailAddress("User.Name+tag@Example.com");
 
-        email.Value.Should().Be("User.Name+tag@example.com");
+        email.Value.ShouldBe("User.Name+tag@example.com");
     }
 
     [Fact]
@@ -19,8 +19,8 @@ public sealed class EmailAddressTests
     {
         var email = new EmailAddress("TEST@EXAMPLE.COM");
 
-        email.Value.Should().Be("TEST@example.com");
-        email.ToString().Should().Be("TEST@example.com");
+        email.Value.ShouldBe("TEST@example.com");
+        email.ToString().ShouldBe("TEST@example.com");
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public sealed class EmailAddressTests
     {
         var email = new EmailAddress("  User@Example.com  ");
 
-        email.Value.Should().Be("User@example.com");
+        email.Value.ShouldBe("User@example.com");
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public sealed class EmailAddressTests
     {
         var act = () => new EmailAddress("invalid-email");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class EmailAddressTests
     {
         var act = () => new EmailAddress(null!);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public sealed class EmailAddressTests
         var localPart = new string('a', 246);
         var act = () => new EmailAddress($"{localPart}@test.com");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -63,6 +63,6 @@ public sealed class EmailAddressTests
 
         string value = email;
 
-        value.Should().Be("Hello@example.com");
+        value.ShouldBe("Hello@example.com");
     }
 }

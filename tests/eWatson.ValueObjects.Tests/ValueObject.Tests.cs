@@ -1,5 +1,5 @@
 using eWatson.ValueObjects;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -23,8 +23,8 @@ public sealed class ValueObjectEqualityTests
         var a = new TestValueObject("x", 1);
         var b = new TestValueObject("x", 1);
 
-        a.Should().Be(b);
-        (a == b).Should().BeTrue();
+        a.ShouldBe(b);
+        (a == b).ShouldBeTrue();
     }
 
     [Fact]
@@ -33,8 +33,8 @@ public sealed class ValueObjectEqualityTests
         var a = new TestValueObject("x", 1);
         var b = new TestValueObject("y", 1);
 
-        a.Should().NotBe(b);
-        (a != b).Should().BeTrue();
+        a.ShouldNotBe(b);
+        (a != b).ShouldBeTrue();
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public sealed class ValueObjectEqualityTests
     {
         var a = new TestValueObject("x", 1);
 
-        a.Equals(null).Should().BeFalse();
+        a.Equals(null).ShouldBeFalse();
     }
 
     [Fact]
@@ -51,6 +51,6 @@ public sealed class ValueObjectEqualityTests
         var a = new TestValueObject("x", 1);
         var b = new TestValueObject("x", 1);
 
-        a.GetHashCode().Should().Be(b.GetHashCode());
+        a.GetHashCode().ShouldBe(b.GetHashCode());
     }
 }

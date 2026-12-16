@@ -1,6 +1,6 @@
 using eWatson.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.ValueObjects.Tests;
 
@@ -11,8 +11,8 @@ public sealed class PostalCodeTests
     {
         var postalCode = new PostalCode("12345");
 
-        postalCode.Value.Should().Be("12345");
-        postalCode.CountryCode.Should().Be("US");
+        postalCode.Value.ShouldBe("12345");
+        postalCode.CountryCode.ShouldBe("US");
     }
 
     [Fact]
@@ -20,9 +20,9 @@ public sealed class PostalCodeTests
     {
         var postalCode = new PostalCode("k1a 0b1", "ca");
 
-        postalCode.Value.Should().Be("K1A 0B1");
-        postalCode.CountryCode.Should().Be("CA");
-        postalCode.ToString().Should().Be("K1A 0B1");
+        postalCode.Value.ShouldBe("K1A 0B1");
+        postalCode.CountryCode.ShouldBe("CA");
+        postalCode.ToString().ShouldBe("K1A 0B1");
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class PostalCodeTests
     {
         var act = () => new PostalCode("ABCDE", "US");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -38,7 +38,7 @@ public sealed class PostalCodeTests
     {
         var act = () => new PostalCode("12345", "USA");
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -46,8 +46,8 @@ public sealed class PostalCodeTests
     {
         var postalCode = new PostalCode("10-101", "PL");
 
-        postalCode.Value.Should().Be("10-101");
-        postalCode.CountryCode.Should().Be("PL");
+        postalCode.Value.ShouldBe("10-101");
+        postalCode.CountryCode.ShouldBe("PL");
     }
 
     [Fact]
@@ -57,6 +57,6 @@ public sealed class PostalCodeTests
 
         string value = postalCode;
 
-        value.Should().Be("12345-6789");
+        value.ShouldBe("12345-6789");
     }
 }

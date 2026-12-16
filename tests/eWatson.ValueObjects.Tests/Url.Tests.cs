@@ -44,6 +44,28 @@ public sealed class UrlTests
         url.Uri.Should().Be(uri);
     }
 
+    [Theory]
+    [InlineData("https://example.com/my%20file")]
+    [InlineData("https://example.com/find?q=a%26b%20c")]
+    [InlineData("https://example.com/%D0%BD%D0%B0")]
+    public void Value_KeepsEscapedCharacters(string address)
+    {
+        new Url(address).Value.Should().Be(address);
+        Url.FromUri(new Uri(address)).Value.Should().Be(address);
+    }
+
+    [Fact]
+    public void Value_RelativeUrl_KeepsEscapedCharacters()
+    {
+        new Url("my%20file", UriKind.Relative).Value.Should().Be("my%20file");
+    }
+
+    [Fact]
+    public void Equals_SpaceAndEscapedSpace_AreSameUrl()
+    {
+        new Url("https://example.com/my file").Should().Be(new Url("https://example.com/my%20file"));
+    }
+
     [Fact]
     public void FromUri_Null_Throws()
     {

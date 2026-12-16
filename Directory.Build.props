@@ -21,7 +21,7 @@
     <!-- Package defaults -->
     <Authors>eWatson</Authors>
     <Company>eWatson</Company>
-    <Copyright>Copyright © eWatson $([System.DateTime]::UtcNow.Year)</Copyright>
+    <Copyright>Copyright (c) 2026 Eduard Skripchenko</Copyright>
     <RepositoryUrl>https://github.com/e-Watson-dot-ua/eWatson</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/e-Watson-dot-ua/eWatson</PackageProjectUrl>

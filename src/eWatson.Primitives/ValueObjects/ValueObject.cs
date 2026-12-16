@@ -1,6 +1,4 @@
-using eWatson.Primitives.ValueObjects;
-
-namespace eWatson.ValueObjects;
+namespace eWatson.Primitives.ValueObjects;
 
 /// <summary>
 /// Base class for value objects that provides structural equality comparison.

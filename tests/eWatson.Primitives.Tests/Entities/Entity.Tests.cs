@@ -1,8 +1,8 @@
 using eWatson.Primitives.Events;
-using eWatson.Entities;
+using eWatson.Primitives.Entities;
 using Shouldly;
 
-namespace eWatson.Entities.Tests;
+namespace eWatson.Primitives.Tests.Entities;
 
 public sealed class EntityTests
 {

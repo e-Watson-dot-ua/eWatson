@@ -1,7 +1,7 @@
-using eWatson.ValueObjects;
+using eWatson.Primitives.ValueObjects;
 using Shouldly;
 
-namespace eWatson.ValueObjects.Tests;
+namespace eWatson.Primitives.Tests.ValueObjects;
 
 public sealed class ValueObjectEqualityTests
 {

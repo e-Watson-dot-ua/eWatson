@@ -31,9 +31,8 @@ The solution is split into thin, focused library projects that depend on each ot
 
 ```
 eWatson.Persistence.Abstractions  ← IUnitOfWork
-eWatson.Primitives            ← core interfaces (entities, events, results), pagination, Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
-eWatson.Entities              ← Entity<TId>, AggregateRoot<TId>, DomainEvent base types
-eWatson.ValueObjects          ← ValueObject base + primitives: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
+eWatson.Primitives            ← Entity<TId>, AggregateRoot<TId>, ValueObject, DomainEvent and their interfaces, pagination, Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
+eWatson.ValueObjects          ← ready-made value objects: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
 eWatson.Mediator.Abstractions ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
 eWatson.Mediator              ← Mediator implementation, DI registration (AddMediator), pipeline wiring
 eWatson.Mediator.Persistence  ← UnitOfWorkBehavior<TRequest,TResponse> + AddMediatorUnitOfWork()

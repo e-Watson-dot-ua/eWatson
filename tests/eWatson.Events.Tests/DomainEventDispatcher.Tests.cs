@@ -1,5 +1,4 @@
 using eWatson.Primitives.Events;
-using eWatson.Entities.Events;
 using eWatson.Events.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 

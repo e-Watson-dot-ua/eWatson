@@ -7,9 +7,8 @@ A private .NET Core NuGet package containing foundational domain building blocks
 The eWatson package includes all the following components in a single package:
 
 - **Persistence.Abstractions** - Unit of work (`IUnitOfWork`); repositories are defined by each project
-- **Primitives** - Core interfaces (entities, value objects, events), Result pattern, Maybe pattern, pagination, functional extensions, and guard clauses
-- **Entities** - Entity and aggregate root base classes with domain event support
-- **ValueObjects** - Value object base classes and primitives (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
+- **Primitives** - Base classes (`Entity`, `AggregateRoot`, `ValueObject`, `DomainEvent`) and their interfaces, Result pattern, Maybe pattern, pagination, functional extensions, and guard clauses
+- **ValueObjects** - Ready-made value objects (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
 - **Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline
 - **Mediator.Persistence** - Unit-of-work pipeline behaviour that wraps commands in a database transaction
 

@@ -1,6 +1,4 @@
-using eWatson.Primitives.Events;
-
-namespace eWatson.Entities.Events;
+namespace eWatson.Primitives.Events;
 
 /// <summary>
 /// Abstract base record for domain events.

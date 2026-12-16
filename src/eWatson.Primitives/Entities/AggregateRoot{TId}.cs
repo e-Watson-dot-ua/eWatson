@@ -1,7 +1,6 @@
-using eWatson.Primitives.Entities;
 using eWatson.Primitives.Events;
 
-namespace eWatson.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Abstract base class for aggregate roots with a strongly-typed identifier.

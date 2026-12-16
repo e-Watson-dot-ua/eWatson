@@ -25,7 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\eWatson.Events\eWatson.Events.csproj" />
-    <ProjectReference Include="..\..\src\eWatson.Entities\eWatson.Entities.csproj" />
+    <ProjectReference Include="..\..\src\eWatson.Primitives\eWatson.Primitives.csproj" />
   </ItemGroup>
 
 </Project>

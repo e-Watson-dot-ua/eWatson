@@ -1,6 +1,4 @@
-using eWatson.Primitives.Entities;
-
-namespace eWatson.Entities;
+namespace eWatson.Primitives.Entities;
 
 /// <summary>
 /// Abstract base class for entities with a strongly-typed identifier.

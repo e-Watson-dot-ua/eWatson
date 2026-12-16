@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -14,8 +14,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooLong(nullString!, 10);
 
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null.", Case.Sensitive);
     }
 
     [Fact]
@@ -25,8 +24,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooLong(longString, 5);
 
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot exceed*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot exceed", Case.Sensitive);
     }
 
     [Fact]
@@ -36,7 +34,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooLong(exactString, 5);
 
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -46,7 +44,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooLong(shortString, 10);
 
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -56,7 +54,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooLong(emptyString, 5);
 
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -70,8 +68,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooShort(nullString!, 3);
 
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null.", Case.Sensitive);
     }
 
     [Fact]
@@ -81,8 +78,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooShort(shortString, 5);
 
-        act.Should().Throw<GuardException>()
-            .WithMessage("*must be at least*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("must be at least", Case.Sensitive);
     }
 
     [Fact]
@@ -92,7 +88,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooShort(exactString, 5);
 
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -102,7 +98,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooShort(longString, 3);
 
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -112,7 +108,7 @@ public class GuardAgainstStringLengthTests
 
         Action act = () => Guard.Against.StringTooShort(emptyString, 1);
 
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     #endregion

@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -18,8 +18,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.False(condition, message);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage(message);
+        act.ShouldThrow<GuardException>().Message.ShouldBe(message);
     }
 
     [Fact]
@@ -33,7 +32,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.False(condition, message);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -48,7 +47,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.False(condition, message);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -63,8 +62,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.False(condition, message);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage(message);
+        act.ShouldThrow<GuardException>().Message.ShouldBe(message);
     }
 
     #endregion
@@ -82,8 +80,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.True(condition, message);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage(message);
+        act.ShouldThrow<GuardException>().Message.ShouldBe(message);
     }
 
     [Fact]
@@ -97,7 +94,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.True(condition, message);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -111,7 +108,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.True(isDuplicate, message);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -125,8 +122,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.True(isDuplicate, message);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage(message);
+        act.ShouldThrow<GuardException>().Message.ShouldBe(message);
     }
 
     [Fact]
@@ -141,8 +137,7 @@ public class GuardAgainstConditionTests
         Action act = () => Guard.Against.True(isNull, message);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage(message);
+        act.ShouldThrow<GuardException>().Message.ShouldBe(message);
     }
 
     #endregion

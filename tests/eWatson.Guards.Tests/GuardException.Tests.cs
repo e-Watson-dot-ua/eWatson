@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -12,9 +12,9 @@ public class GuardExceptionTests
         var exception = new GuardException();
 
         // Assert
-        exception.Should().NotBeNull();
-        exception.Should().BeOfType<GuardException>();
-        exception.Message.Should().NotBeNullOrEmpty();
+        exception.ShouldNotBeNull();
+        exception.ShouldBeOfType<GuardException>();
+        exception.Message.ShouldNotBeNullOrEmpty();
     }
 
     [Fact]
@@ -27,7 +27,7 @@ public class GuardExceptionTests
         var exception = new GuardException(expectedMessage);
 
         // Assert
-        exception.Message.Should().Be(expectedMessage);
+        exception.Message.ShouldBe(expectedMessage);
     }
 
     [Fact]
@@ -41,9 +41,9 @@ public class GuardExceptionTests
         var exception = new GuardException(expectedMessage, innerException);
 
         // Assert
-        exception.Message.Should().Be(expectedMessage);
-        exception.InnerException.Should().Be(innerException);
-        exception.InnerException.Should().BeOfType<InvalidOperationException>();
+        exception.Message.ShouldBe(expectedMessage);
+        exception.InnerException.ShouldBeSameAs(innerException);
+        exception.InnerException.ShouldBeOfType<InvalidOperationException>();
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public class GuardExceptionTests
         var exception = new GuardException("Test");
 
         // Assert
-        exception.Should().BeAssignableTo<Exception>();
+        exception.ShouldBeAssignableTo<Exception>();
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class GuardExceptionTests
         }
 
         // Assert
-        wasCaught.Should().BeTrue();
+        wasCaught.ShouldBeTrue();
     }
 
     [Fact]
@@ -90,10 +90,10 @@ public class GuardExceptionTests
         catch (Exception ex)
         {
             wasCaught = true;
-            ex.Should().BeOfType<GuardException>();
+            ex.ShouldBeOfType<GuardException>();
         }
 
         // Assert
-        wasCaught.Should().BeTrue();
+        wasCaught.ShouldBeTrue();
     }
 }

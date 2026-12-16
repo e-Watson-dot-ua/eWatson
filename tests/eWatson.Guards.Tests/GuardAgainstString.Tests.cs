@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -17,8 +17,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrEmpty(nullString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null or empty*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null or empty", Case.Sensitive);
     }
 
     [Fact]
@@ -31,8 +30,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrEmpty(emptyString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null or empty*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null or empty", Case.Sensitive);
     }
 
     [Fact]
@@ -45,7 +43,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrEmpty(whitespaceString);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -58,7 +56,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrEmpty(validString);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -75,8 +73,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(nullString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*whitespace*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null, empty, or whitespace", Case.Sensitive);
     }
 
     [Fact]
@@ -89,8 +86,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(emptyString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*whitespace*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null, empty, or whitespace", Case.Sensitive);
     }
 
     [Fact]
@@ -103,8 +99,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(whitespaceString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*whitespace*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null, empty, or whitespace", Case.Sensitive);
     }
 
     [Fact]
@@ -117,7 +112,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(tabString);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -130,7 +125,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(newlineString);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -143,7 +138,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(validString);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -156,7 +151,7 @@ public class GuardAgainstStringTests
         Action act = () => Guard.Against.NullOrWhiteSpace(stringWithWhitespace);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion

@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -17,8 +17,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be negative*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be negative", Case.Sensitive);
     }
 
     [Fact]
@@ -31,7 +30,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(zero);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -44,7 +43,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -61,8 +60,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be negative*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be negative", Case.Sensitive);
     }
 
     [Fact]
@@ -75,7 +73,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(zero);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -88,7 +86,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -105,8 +103,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be negative*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be negative", Case.Sensitive);
     }
 
     [Fact]
@@ -119,7 +116,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(zero);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -132,7 +129,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.Negative(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -149,8 +146,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*must be greater than zero*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("must be greater than zero", Case.Sensitive);
     }
 
     [Fact]
@@ -163,8 +159,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(zero);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*must be greater than zero*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("must be greater than zero", Case.Sensitive);
     }
 
     [Fact]
@@ -177,7 +172,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -194,7 +189,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -207,7 +202,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(zero);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -220,7 +215,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -237,7 +232,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(negativeValue);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -250,7 +245,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(zero);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -263,7 +258,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.NegativeOrZero(positiveValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -282,8 +277,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*must be between*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("must be between", Case.Sensitive);
     }
 
     [Fact]
@@ -298,8 +292,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*must be between*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("must be between", Case.Sensitive);
     }
 
     [Fact]
@@ -314,7 +307,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -329,7 +322,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -344,7 +337,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -363,7 +356,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -378,7 +371,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -397,7 +390,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -412,7 +405,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.OutOfRange(value, min, max);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion
@@ -430,8 +423,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.InvalidValue(value, invalidValue);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be '42'", Case.Sensitive);
     }
 
     [Fact]
@@ -445,7 +437,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.InvalidValue(value, invalidValue);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -459,7 +451,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.InvalidValue(value, invalidValue);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     #endregion
@@ -476,8 +468,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.EmptyGuid(emptyGuid);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be*empty*guid*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be an empty Guid", Case.Sensitive);
     }
 
     [Fact]
@@ -490,7 +481,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.EmptyGuid(validGuid);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -503,7 +494,7 @@ public class GuardAgainstNumericTests
         Action act = () => Guard.Against.EmptyGuid(specificGuid);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     #endregion

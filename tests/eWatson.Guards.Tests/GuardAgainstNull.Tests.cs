@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -15,8 +15,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(nullObject);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null.", Case.Sensitive);
     }
 
     [Fact]
@@ -29,7 +28,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(validObject);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -42,8 +41,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(nullString);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null.", Case.Sensitive);
     }
 
     [Fact]
@@ -56,7 +54,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(validString);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -69,7 +67,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(emptyString);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -82,7 +80,7 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(nullInt);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -95,6 +93,6 @@ public class GuardAgainstNullTests
         Action act = () => Guard.Against.Null(validInt);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 }

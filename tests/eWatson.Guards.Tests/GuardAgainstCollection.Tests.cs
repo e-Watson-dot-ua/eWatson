@@ -1,5 +1,5 @@
 using eWatson.Guards.Exceptions;
-using FluentAssertions;
+using Shouldly;
 
 namespace eWatson.Guards.Tests;
 
@@ -15,8 +15,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(nullCollection);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null or empty*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null or empty", Case.Sensitive);
     }
 
     [Fact]
@@ -29,8 +28,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(emptyCollection);
 
         // Assert
-        act.Should().Throw<GuardException>()
-            .WithMessage("*cannot be null or empty*");
+        act.ShouldThrow<GuardException>().Message.ShouldContain("cannot be null or empty", Case.Sensitive);
     }
 
     [Fact]
@@ -43,7 +41,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(emptyList);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -56,7 +54,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(emptyArray);
 
         // Assert
-        act.Should().Throw<GuardException>();
+        act.ShouldThrow<GuardException>();
     }
 
     [Fact]
@@ -69,7 +67,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(collection);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -82,7 +80,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(collection);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -95,7 +93,7 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(collection);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 
     [Fact]
@@ -108,6 +106,6 @@ public class GuardAgainstCollectionTests
         Action act = () => Guard.Against.NullOrEmpty(collection);
 
         // Assert
-        act.Should().NotThrow();
+        act.ShouldNotThrow();
     }
 }

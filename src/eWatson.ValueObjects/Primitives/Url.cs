@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 
 namespace eWatson.ValueObjects.Primitives;
@@ -50,7 +50,7 @@ public sealed class Url : ValueObject
     /// The kind of URI (Absolute, Relative, or RelativeOrAbsolute).
     /// Default is Absolute.
     /// </param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the URL is null, empty, or not in a valid format.
     /// </exception>
     public Url(string value, UriKind uriKind = UriKind.Absolute)
@@ -69,7 +69,7 @@ public sealed class Url : ValueObject
     /// </summary>
     /// <param name="uri">The Uri instance.</param>
     /// <returns>A new Url value object.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the uri is null.
     /// </exception>
     public static Url FromUri(Uri uri)

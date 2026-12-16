@@ -8,8 +8,7 @@ The eWatson package includes all the following components in a single package:
 
 - **Abstractions** - Core interfaces and contracts (entities, value objects, results, events, pagination)
 - **Persistence.Abstractions** - Unit of work (`IUnitOfWork`); repositories are defined by each project
-- **Primitives** - Result pattern, Maybe pattern, PagedResult, and functional extensions
-- **Guards** - Validation and guard clauses for defensive programming
+- **Primitives** - Result pattern, Maybe pattern, PagedResult, functional extensions, and guard clauses
 - **Entities** - Entity and aggregate root base classes with domain event support
 - **ValueObjects** - Value object base classes and primitives (Email, PhoneNumber, Money, Percentage, URL, PostalCode, DateRange)
 - **Mediator** - In-process mediator for CQRS — commands, queries, and notifications with a composable pipeline

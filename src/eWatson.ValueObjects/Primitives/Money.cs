@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -37,7 +37,7 @@ public sealed partial class Money : ValueObject
     /// <param name="currency">
     /// The three-letter ISO 4217 currency code (e.g., USD, EUR, GBP).
     /// </param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the currency is null, empty, or not exactly 3 characters.
     /// </exception>
     public Money(decimal amount, string currency)
@@ -70,7 +70,7 @@ public sealed partial class Money : ValueObject
     /// <param name="left">The first money instance.</param>
     /// <param name="right">The second money instance.</param>
     /// <returns>A new Money instance with the sum of the amounts.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the currencies do not match.
     /// </exception>
     public static Money operator +(Money left, Money right)
@@ -90,7 +90,7 @@ public sealed partial class Money : ValueObject
     /// <param name="left">The money instance to subtract from.</param>
     /// <param name="right">The money instance to subtract.</param>
     /// <returns>A new Money instance with the difference of the amounts.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the currencies do not match.
     /// </exception>
     public static Money operator -(Money left, Money right)
@@ -132,7 +132,7 @@ public sealed partial class Money : ValueObject
     /// <param name="money">The money instance to divide.</param>
     /// <param name="divisor">The divisor.</param>
     /// <returns>A new Money instance with the divided amount.</returns>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the divisor is zero.
     /// </exception>
     public static Money operator /(Money money, decimal divisor)

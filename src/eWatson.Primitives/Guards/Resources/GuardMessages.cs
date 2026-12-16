@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace eWatson.Guards.Resources;
+namespace eWatson.Primitives.Guards.Resources;
 
 /// <summary>
 /// Contains error messages for guard clause validations.

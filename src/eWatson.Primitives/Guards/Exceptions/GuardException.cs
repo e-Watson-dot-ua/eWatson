@@ -1,4 +1,4 @@
-namespace eWatson.Guards.Exceptions;
+namespace eWatson.Primitives.Guards.Exceptions;
 
 /// <summary>
 /// Exception thrown when a guard clause validation fails.

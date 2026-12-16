@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 using System.Text.RegularExpressions;
 
@@ -48,7 +48,7 @@ public sealed partial class PostalCode : ValueObject
     /// The two-letter ISO country code (e.g., US, CA, UK, DE).
     /// Default is "US".
     /// </param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the postal code is null, empty, or not in a valid format
     /// for the specified country.
     /// </exception>

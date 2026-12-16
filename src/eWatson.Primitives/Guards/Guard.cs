@@ -1,4 +1,4 @@
-namespace eWatson.Guards;
+namespace eWatson.Primitives.Guards;
 
 /// <summary>
 /// Provides guard clause methods for defensive programming.

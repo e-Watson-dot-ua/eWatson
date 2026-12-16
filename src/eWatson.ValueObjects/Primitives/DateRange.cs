@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 
 namespace eWatson.ValueObjects.Primitives;
@@ -33,7 +33,7 @@ public sealed class DateRange : ValueObject
     /// </summary>
     /// <param name="start">The start date of the range.</param>
     /// <param name="end">The end date of the range.</param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the start date is after the end date.
     /// </exception>
     public DateRange(DateOnly start, DateOnly end)

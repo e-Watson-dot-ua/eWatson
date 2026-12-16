@@ -1,4 +1,4 @@
-using eWatson.Guards.Exceptions;
+using eWatson.Primitives.Guards.Exceptions;
 using eWatson.ValueObjects.Primitives;
 using Shouldly;
 

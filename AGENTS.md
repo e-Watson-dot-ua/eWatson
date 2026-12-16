@@ -14,7 +14,7 @@ dotnet build eWatson.slnx
 dotnet test eWatson.slnx
 
 # Run a single test project
-dotnet test tests/eWatson.Guards.Tests/eWatson.Guards.Tests.csproj
+dotnet test tests/eWatson.Primitives.Tests/eWatson.Primitives.Tests.csproj
 
 # Run a single test by name (filter)
 dotnet test --filter "FullyQualifiedName~GuardAgainstNullTests"
@@ -32,8 +32,7 @@ The solution is split into thin, focused library projects that depend on each ot
 ```
 eWatson.Abstractions          ← core DDD interfaces (entities, events, results, pagination)
 eWatson.Persistence.Abstractions  ← IUnitOfWork
-eWatson.Primitives            ← Result, Maybe, PagedResult, ResultError, functional extensions
-eWatson.Guards                ← Guard.Against.* static guard clauses (throws GuardException)
+eWatson.Primitives            ← Result, Maybe, PagedResult, ResultError, functional extensions, Guard.Against.* (throws GuardException)
 eWatson.Entities              ← Entity<TId>, AggregateRoot<TId>, DomainEvent base types
 eWatson.ValueObjects          ← ValueObject base + primitives: Email, PhoneNumber, Money, Percentage, Url, PostalCode, DateRange
 eWatson.Mediator.Abstractions ← IMediator, ICommand/IQuery/INotification marker interfaces, MediatorOptions, IPipelineBehavior
@@ -55,7 +54,7 @@ src/eWatson                   ← umbrella project that re-exports all of the ab
 
 **Maybe pattern** — `Maybe<T>` is a readonly struct for explicit optionality. Use the non-generic `Maybe` class for factory methods: `Maybe.Some(value)`, `Maybe.None<T>()`. Never use `Maybe<T>.Some` or `Maybe<T>.None` directly — the non-generic `Maybe` class avoids CA1000 and provides cleaner API. Files live in `src/eWatson.Primitives/Maybes/`.
 
-**Guard clauses** — `Guard` is a static partial class split across `Guard.cs` (entry point) and `Guard.Against.cs` (all methods). All guards throw `GuardException`. Use `[CallerArgumentExpression]` — parameter name is inferred automatically. New guard methods belong in `Guard.Against.cs` or in a new `Guard.*.cs` partial.
+**Guard clauses** — `Guard` is a static partial class split across `Guard.cs` (entry point) and `Guard.Against.cs` (all methods). All guards throw `GuardException`. Use `[CallerArgumentExpression]` — parameter name is inferred automatically. Files live in `src/eWatson.Primitives/Guards/`. New guard methods belong in `Guard.Against.cs` or in a new `Guard.*.cs` partial.
 
 **Mediator pipeline** — Fixed execution order (outermost → innermost):
 ```

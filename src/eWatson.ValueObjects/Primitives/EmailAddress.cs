@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 using System.Text.RegularExpressions;
 
@@ -31,7 +31,7 @@ public sealed partial class EmailAddress : ValueObject
     /// Initializes a new instance of the <see cref="EmailAddress"/> class.
     /// </summary>
     /// <param name="value">The email address string.</param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the email address is null, empty, exceeds maximum length,
     /// or is not in a valid format.
     /// </exception>

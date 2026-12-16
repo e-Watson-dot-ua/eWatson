@@ -1,4 +1,4 @@
-using eWatson.Guards;
+using eWatson.Primitives.Guards;
 using eWatson.ValueObjects.Resources;
 using System.Text.RegularExpressions;
 
@@ -56,7 +56,7 @@ public sealed partial class PhoneNumber : ValueObject
     /// The phone number string. Spaces, brackets, dots and hyphens are removed;
     /// letters and other characters are rejected.
     /// </param>
-    /// <exception cref="Guards.Exceptions.GuardException">
+    /// <exception cref="eWatson.Primitives.Guards.Exceptions.GuardException">
     /// Thrown when the phone number is null, empty, contains invalid
     /// characters, or has an invalid length.
     /// </exception>

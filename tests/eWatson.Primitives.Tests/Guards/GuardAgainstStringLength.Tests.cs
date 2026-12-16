@@ -1,7 +1,8 @@
-using eWatson.Guards.Exceptions;
+using eWatson.Primitives.Guards;
+using eWatson.Primitives.Guards.Exceptions;
 using Shouldly;
 
-namespace eWatson.Guards.Tests;
+namespace eWatson.Primitives.Tests.Guards;
 
 public class GuardAgainstStringLengthTests
 {

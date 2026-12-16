@@ -1,10 +1,10 @@
-using eWatson.Guards.Exceptions;
-using eWatson.Guards.Resources;
+using eWatson.Primitives.Guards.Exceptions;
+using eWatson.Primitives.Guards.Resources;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace eWatson.Guards;
+namespace eWatson.Primitives.Guards;
 
 public static partial class Guard
 {

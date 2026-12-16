@@ -89,6 +89,27 @@ ResultError.Conflict("Order already exists");
 ResultError.Internal();
 ```
 
+Each factory sets `ResultError.Kind` (`ErrorKind`). Decide by the kind, not by the text of the code:
+
+```csharp
+int status = error.Kind switch
+{
+    ErrorKind.Validation   => 400,
+    ErrorKind.Unauthorized => 401,
+    ErrorKind.Forbidden    => 403,
+    ErrorKind.NotFound     => 404,
+    ErrorKind.Conflict     => 409,
+    ErrorKind.Internal     => 500,
+    _                      => 400,
+};
+```
+
+An error with a code of your own:
+
+```csharp
+new ResultError(ErrorKind.Conflict, "orders.order.duplicate", "Order already exists");
+```
+
 `Result<T>` supports implicit conversions — return a value or a `ResultError` directly:
 
 ```csharp
